@@ -1,0 +1,670 @@
+@charset "utf-8";
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url('https://webfontworld.github.io/pretendard/Pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+/*
+Pretendard 400–900
+Montserrat 400–900
+Noto Serif KR 200–900
+Fraunces (디스플레이)
+*/
+
+.tenor-sans { font-family: 'Tenor Sans', sans-serif; }
+.noto-serif-kr { font-family: 'Noto Serif KR', serif; }
+.fraunces { font-family: 'Fraunces', serif; }
+
+/*********************************************************************************
+기본 세팅
+**********************************************************************************/
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* 리사이즈 중엔 트랜지션 끔 (js/main.js 가 .is-resizing 을 붙인다) */
+.is-resizing *,
+.is-resizing *::before,
+.is-resizing *::after {
+	transition: none !important;
+}
+
+html {
+	scrollbar-gutter: stable;
+	font-family: 'pretendard', sans-serif;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-size: 0.75em;
+	font-family: 'pretendard', sans-serif;
+	color: var(--color__basic);
+	background: #0a0a0a;
+	/* 어절 단위 줄바꿈 */
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	margin: 0;
+	font-size: 1em;
+	font-family: 'pretendard', sans-serif;
+}
+
+p { margin: 0; }
+
+ul, ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	vertical-align: top;
+}
+
+/* 에셋 드래그 선택·끌어가기 방지 */
+img,
+svg,
+video,
+picture,
+canvas {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-user-drag: none;
+	-webkit-touch-callout: none;
+}
+
+a {
+	color: var(--color__basic);
+	text-decoration: none;
+}
+
+input, button, textarea, select {
+	margin: 0;
+	padding: 0;
+	font-family: 'pretendard', sans-serif;
+	font-size: 1em;
+}
+
+button {
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+/*********************************************************************************
+유틸 · 반응형 표시
+**********************************************************************************/
+.hide { display: none !important; }
+.show { display: block !important; }
+.hidden { opacity: 0; visibility: hidden; }
+.img__descrip { display: none !important; }
+
+.hidden1720 {}
+.visible1720 { display: none; }
+.hidden1440 {}
+.visible1440 { display: none; }
+.hidden1280 {}
+.visible1280 { display: none; }
+.hidden1024 {}
+.visible1024 { display: none; }
+.hidden768 {}
+.visible768 { display: none; }
+.hidden570 {}
+.visible570 { display: none; }
+.hidden480 {}
+.visible480 { display: none; }
+
+@media screen and (max-width: 1720px) {
+	.hidden1720 { display: none; }
+	.visible1720 { display: block; }
+}
+@media screen and (max-width: 1440px) {
+	.hidden1440 { display: none; }
+	.visible1440 { display: block; }
+}
+@media screen and (max-width: 1280px) {
+	.hidden1280 { display: none; }
+	.visible1280 { display: block; }
+}
+@media screen and (max-width: 1024px) {
+	.hidden1024 { display: none; }
+	.visible1024 { display: block; }
+}
+@media screen and (max-width: 768px) {
+	.hidden768 { display: none; }
+	.visible768 { display: block; }
+}
+@media screen and (max-width: 570px) {
+	.hidden570 { display: none; }
+	.visible570 { display: block; }
+}
+@media screen and (max-width: 480px) {
+	.hidden480 { display: none; }
+	.visible480 { display: block; }
+}
+
+.mo-only-br { display: none; }
+.pc-only-br { display: block; }
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 560px) {
+	.mo-only-br { display: block; }
+	.pc-only-br { display: none; }
+}
+
+.pdt__00px { padding-top: 0; }
+.pdb__00px { padding-bottom: 0; }
+.mgt__00px { margin-top: 0; }
+.mgb__00px { margin-bottom: 0; }
+.mgt__05px { margin-top: 5px; }
+.mgt__10px { margin-top: 10px; }
+.mgt__15px { margin-top: 15px; }
+.mgt__20px { margin-top: 20px; }
+.mgt__25px { margin-top: 25px; }
+.mgt__30px { margin-top: 30px; }
+.mgt__35px { margin-top: 35px; }
+.mgt__40px { margin-top: 40px; }
+.mgt__45px { margin-top: 45px; }
+.mgt__50px { margin-top: 50px; }
+
+.mgt__5per { margin-top: 5%; }
+.mgt__7per { margin-top: 7%; }
+.mgt__10per { margin-top: 10%; }
+.mgt__13per { margin-top: 13%; }
+
+.hgt__100per { height: 100%; }
+.border__box {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+.clearfix:after {
+	content: "";
+	display: block;
+	clear: both;
+}
+.clearfix { *zoom: 1; }
+
+/*********************************************************************************
+변수 · 텍스트
+**********************************************************************************/
+:root {
+	--f10px: 10px;
+	--f11px: 11px;
+	--f12px: 12px;
+	--f13px: 13px;
+	--f14px: 14px;
+	--f15px: 15px;
+	--f16px: 16px;
+	--f17px: 17px;
+	--f18px: 18px;
+	--f19px: 19px;
+	--f20px: 20px;
+	--f21px: 21px;
+	--f22px: 22px;
+	--f23px: 23px;
+	--f24px: 24px;
+	--f25px: 25px;
+	--f26px: 26px;
+	--f27px: 27px;
+	--f28px: 28px;
+	--f29px: 29px;
+	--f30px: 30px;
+	--f32px: 32px;
+	--f34px: 34px;
+	--f36px: 36px;
+	--f38px: 38px;
+	--f40px: 40px;
+	--f42px: 42px;
+	--f44px: 44px;
+	--f46px: 46px;
+	--f48px: 48px;
+	--f50px: 50px;
+	--f60px: 60px;
+
+	--color__basic: #191919;
+	--color__hover: #034694;
+	--color__white: #fff;
+	--color__main: #034694;
+	--color__sub01: #191919;
+
+	--header__theight: 40px;
+	--header__bheight: 90px;
+
+	--mpx: 1px;
+}
+
+/* 모바일 1px — 375 에서 1px, 767 까지 1.3px 로 커진다. js/main.js mobileScale() 과 같은 식 */
+@media screen and (max-width: 767px) {
+	:root { --mpx: clamp(1px, calc(1px + (100vw - 375px) * 0.3 / 392), 1.3px); }
+}
+
+/* 모바일 세로 1px — 보이는 높이가 812 보다 낮으면 그만큼 줄어든다. 실제 값은 js/main.js syncMpy() 가 넣는다 */
+:root { --mpy: var(--mpx); }
+
+.tcolor__main { color: var(--color__main); }
+.tcolor__basic { color: var(--color__basic); }
+.tcolor__white { color: var(--color__white); }
+
+.talign__left { text-align: left; }
+.talign__center { text-align: center; }
+.talign__right { text-align: right; }
+
+.accent,
+.section__title__accent {
+	font-style: italic;
+}
+
+@media screen and (max-width: 1600px) {
+	:root { --f60px: 60px; }
+}
+@media screen and (max-width: 1440px) {
+	:root { --f60px: 55px; }
+}
+@media screen and (max-width: 1280px) {
+	:root { --f60px: 50px; }
+}
+@media screen and (max-width: 1024px) {
+	:root { --f60px: 45px; }
+}
+@media screen and (max-width: 768px) {
+	:root { --f60px: 40px; }
+}
+@media screen and (max-width: 570px) {
+	:root { --f60px: 35px; }
+}
+@media screen and (max-width: 480px) {
+	:root { --f60px: 14.2vw; }
+}
+
+/*********************************************************************************
+center box — inner__* (프론트엔드규칙 정본)
+기본: inner__cen1840
+**********************************************************************************/
+.inner__full { position: relative; width: 100%; margin: 0 auto; }
+.inner__cen584 { position: relative; width: 95%; max-width: 584px; margin: 0 auto; }
+.inner__cen768 { position: relative; width: 95%; max-width: 768px; margin: 0 auto; }
+.inner__cen860 { position: relative; width: 95%; max-width: 860px; margin: 0 auto; }
+.inner__cen980 { position: relative; width: 95%; max-width: 980px; margin: 0 auto; }
+.inner__cen1000 { position: relative; width: 95%; max-width: 1000px; margin: 0 auto; }
+.inner__cen1110 { position: relative; width: 95%; max-width: 1110px; margin: 0 auto; }
+.inner__cen1250 { position: relative; width: 95%; max-width: 1250px; margin: 0 auto; }
+.inner__cen1280 { position: relative; width: 95%; max-width: 1280px; margin: 0 auto; }
+.inner__cen1320 { position: relative; width: 95%; max-width: 1320px; margin: 0 auto; }
+.inner__cen1400 { position: relative; width: 95%; max-width: 1396px; margin: 0 auto; }
+.inner__cen1440 { position: relative; width: 95%; max-width: 1440px; margin: 0 auto; }
+.inner__cen1680 { position: relative; width: 95%; max-width: 1680px; margin: 0 auto; }
+.inner__cen1688 { position: relative; width: 95%; max-width: 1688px; margin: 0 auto; }
+.inner__cen1750 { position: relative; width: 95%; max-width: 1750px; margin: 0 auto; }
+.inner__cen1800 { position: relative; width: 95%; max-width: 1800px; margin: 0 auto; }
+.inner__cen1840 { position: relative; width: 95%; max-width: 1840px; margin: 0 auto; }
+.inner__cen1850 { position: relative; width: 95%; max-width: 1850px; margin: 0 auto; }
+.inner__cen1920 { position: relative; width: 95%; max-width: 1920px; margin: 0 auto; }
+.inner__wcen768 { position: relative; width: 100%; max-width: 700px; margin: 0 auto; }
+.inner__wcen980 { position: relative; width: 100%; max-width: 980px; margin: 0 auto; }
+.inner__wcen1200 { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; }
+.inner__wcen1400 { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; }
+.inner__wcen1700 { position: relative; width: 100%; max-width: 1700px; margin: 0 auto; }
+.inner__wcen1800 { position: relative; width: 100%; max-width: 1800px; margin: 0 auto; }
+.inner__wcen1850 { position: relative; width: 100%; max-width: 1850px; margin: 0 auto; }
+.inner__wcen1920 { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; }
+
+/* 모바일 좌우 20px */
+@media screen and (max-width: 767px) {
+	[class*="inner__cen"] { width: calc(100% - 40 * var(--mpx)); }
+}
+
+/*********************************************************************************
+헤더
+**********************************************************************************/
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 72px;
+	z-index: 999;
+	background: transparent;
+}
+
+.header__inner {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	height: 72px;
+}
+
+.logo__wr {
+	display: block;
+	position: relative;
+	flex-shrink: 0;
+	width: 127px;
+	height: 32px;
+	line-height: 0;
+}
+
+.logo__wr img,
+.logo__img {
+	display: block;
+	width: 127px;
+	height: 32px;
+}
+
+.logo__img--dark,
+.logo__img--light {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transition: none;
+}
+
+.logo__img--dark { opacity: 1; }
+.logo__img--light { opacity: 0; }
+
+.header__actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.header__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 28px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.24);
+	color: #fff;
+	font-family: 'pretendard', sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+@media (pointer: fine) {
+	.header__cta:hover {
+		filter: brightness(1.08);
+	}
+}
+
+/* 흰 섹션 위 헤더 */
+.header--light .logo__img--dark { opacity: 0; }
+.header--light .logo__img--light { opacity: 1; }
+.header--light .header__cta {
+	background: #000;
+	color: #fff;
+}
+
+@media screen and (max-width: 767px) {
+	.logo__wr,
+	.logo__wr img,
+	.logo__img {
+		width: calc(79 * var(--mpx));
+		height: calc(20 * var(--mpx));
+	}
+
+	.header__cta {
+		padding: calc(10 * var(--mpx)) calc(16 * var(--mpx));
+		font-size: calc(12 * var(--mpx));
+	}
+}
+
+.main__nav__wr { margin-left: auto; }
+.main__nav__ul {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+.main__nav__li {
+	position: relative;
+	margin-left: 20px;
+}
+
+/* 푸터 */
+.footer {
+	position: relative;
+	overflow: visible;
+	padding: 60px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+	background: #080808;
+}
+
+.footer__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.footer__brand,
+.footer__info {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.footer__info {
+	align-items: flex-end;
+}
+
+.footer__logo,
+.footer__desc,
+.footer__mail,
+.footer__copy {
+	margin: 0;
+	font-family: 'pretendard', sans-serif;
+	line-height: normal;
+}
+
+.footer__logo {
+	font-size: 16px;
+	font-weight: 800;
+	color: #fff;
+}
+
+.footer__desc {
+	font-size: 14px;
+	font-weight: 500;
+	color: #999;
+}
+
+.footer__mail {
+	font-size: 14px;
+	font-weight: 700;
+	color: #fff;
+	text-decoration: none;
+	transition: color 0.25s ease;
+}
+
+.footer__copy {
+	font-size: 13px;
+	font-weight: 500;
+	color: #999;
+}
+
+@media (hover: hover) {
+	.footer__mail:hover {
+		color: #2b5fff;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	.footer__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: calc(24 * var(--mpx));
+	}
+
+	.footer__info {
+		align-items: flex-start;
+	}
+
+	.footer__desc {
+		font-size: calc(10 * var(--mpx));
+		word-break: keep-all;
+	}
+}
+
+/*********************************************************************************
+커서 꼬리 (PC 전용 — JS가 .cursor 를 붙인다. 기본 커서를 숨기고 원 + 꼬리를 그린다)
+**********************************************************************************/
+.cursor {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 10000;
+	pointer-events: none;
+	opacity: 0;
+	mix-blend-mode: difference;
+	transition: opacity 0.25s ease;
+}
+
+.has-cursor,
+.has-cursor * {
+	cursor: none !important;
+}
+
+.cursor.is-visible {
+	opacity: 1;
+}
+
+/* 글자를 긁으면 브랜드 파랑으로 칠해진다 */
+::selection {
+	background: #2b5fff;
+	color: #fff;
+}
+
+.cursor__tail {
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: block;
+}
+
+/* 커서와 상호작용하는 버튼 (JS가 .cursor-target 을 붙인다).
+   GSAP 이 transform 을 쓰므로 튕김·끌림은 개별 속성 scale / translate 에 !important 로 준다. */
+.cursor-target {
+	isolation: isolate;
+	overflow: hidden;
+	transition: color 0.4s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 0.3s ease !important;
+	scale: var(--pop-sx, 1) var(--pop-sy, 1) !important;
+	translate: calc(var(--pull-x, 0) * 1px) calc(var(--pull-y, 0) * 1px) !important;
+}
+
+.cursor-target__fill {
+	position: absolute;
+	z-index: -1;
+	border-radius: 50%;
+	pointer-events: none;
+	transform: scale(0);
+}
+
+.cursor-target--filled {
+	color: var(--cursor-fill-text) !important;
+}
+
+/* 커서를 찰싹 따라오는 카드 (JS가 .cursor-magnet 을 붙인다) */
+.cursor-magnet {
+	translate: calc(var(--pull-x, 0) * 1px) calc(var(--pull-y, 0) * 1px) !important;
+}
+
+.cursor-magnet__art {
+	translate: calc(var(--art-x, 0) * 1px) calc(var(--art-y, 0) * 1px) !important;
+	rotate: calc(var(--art-r, 0) * 1deg) !important;
+}
+
+/* 자체 호버가 있는 카드 — 누름 반응만 (JS가 .cursor-press 를 붙인다) */
+.cursor-press {
+	scale: var(--pop-sx, 1) var(--pop-sy, 1) !important;
+}
+
+/* 커서 쪽으로 자석처럼 끌려오는 목록 항목 — JS가 .cursor-tick 을 붙인다 */
+.cursor-tick {
+	position: relative;
+	isolation: isolate;
+	translate: calc(var(--pull-x, 0) * 1px) calc(var(--pull-y, 0) * 1px) !important;
+}
+
+/* 채워진 동안 테두리로 버튼 윤곽 유지 */
+.cursor-target--filled {
+	outline: 1.5px solid var(--cursor-ring);
+	outline-offset: -1.5px;
+}
+
+/*********************************************************************************
+
+메인 · 서브 공통 (프론트엔드규칙)
+**********************************************************************************/
+.main__contents__wr {
+	padding: 160px 0;
+}
+
+.sub__contents__wr {
+	position: relative;
+}
+
+.sub__hero {
+	position: relative;
+	min-height: 100vh;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.sub__title__wr {}
+.sub__title {}
+
+.section__number {}
+.section__title {}
+.section__desc {}
+
+.lean__more__btn {}
+.lean__more__btn a {}
+.wt__btn {}
+
+.main__title__wr {}
+.main__text01 {
+	font-size: 20px;
+	font-weight: 500;
+	margin-bottom: 40px;
+	color: var(--color__main);
+}
+.main__title {
+	font-size: 60px;
+	font-weight: 700;
+}
+
+.main__btn__wr {}
+.main__btn__a {
+	font-size: 16px;
+	font-weight: 500;
+}
+.main__btn__a img {
+	margin-left: 12px;
+	transition: all .3s;
+}
+
+@media (pointer: fine) {
+	.main__btn__a:hover img {
+		transform: translateX(5px);
+	}
+}
+
+.sub__content__text {}
+.sub__content__text__title {}
+.sub__content__text__desc {}
