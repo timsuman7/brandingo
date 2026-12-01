@@ -51,6 +51,17 @@
 	width: 80%;
 }
 
+/* 데스크톱 — 그림이 제목·설명을 덮지 않게 카드 아래쪽에 둔다 */
+@media screen and (min-width: 1025px) {
+	.main__compare__cards--four .main__compare__card-art--custom,
+	.main__compare__cards--four .main__compare__card-art--template {
+		left: 14%;
+		top: auto;
+		bottom: -4%;
+		width: 90%;
+	}
+}
+
 @media screen and (max-width: 1024px) {
 	.main__compare__cards--four {
 		--card-w: calc((95vw - 24px) / 2);
