@@ -92,13 +92,17 @@
   });
   if (document.fonts) document.fonts.ready.then(buildMarquee);
 
-  // 가로 슬라이드 카드
+  // 가로 슬라이드 카드 (사용자 요청으로 원본에서 변경): 끝없이 넘길 수 있게 카드 묶음을 3번 붙이고(가운데가 원본),
+  // 양 끝 묶음에 가까워지면 같은 위치의 가운데 묶음으로 몰래 옮김
   var insTrack = document.getElementById('insTrack');
-  (D.insights || []).forEach(function (it, i) {
+  var INS = D.insights || [];
+  function insCard(it, i, clone) {
     var a = document.createElement('a');
-    a.className = 'ins-card-new';
+    a.className = 'ins-card-new' + (clone ? ' ins-revealed ins-clone' : '');
     a.dataset.idx = i;
     a.href = '#insights';
+    a.draggable = false;
+    if (clone) a.setAttribute('aria-hidden', 'true'), a.tabIndex = -1;
     a.style.cssText = 'flex-shrink:0;width:320px;border-radius:var(--r-xl);background:var(--grey-100);border:1px solid var(--grey-100);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer;scroll-snap-align:start';
     a.innerHTML =
       '<div style="padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px;flex:1">' +
@@ -106,9 +110,12 @@
         '<h3 style="font:var(--h4);letter-spacing:-.02em;color:var(--fg-1);margin:0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">' + it.title + '</h3>' +
       '</div>' +
       '<div style="width:100%;aspect-ratio:16/9.27;overflow:hidden;flex-shrink:0;background:var(--grey-200);position:relative">' +
-        '<img class="ins-card-img" src="' + it.img + '" alt="" style="position:absolute;height:100%;width:100%;inset:0;object-fit:cover;object-position:center top">' +
+        '<img class="ins-card-img" src="' + it.img + '" alt="" draggable="false" style="position:absolute;height:100%;width:100%;inset:0;object-fit:cover;object-position:center top">' +
       '</div>';
-    insTrack.appendChild(a);
+    return a;
+  }
+  [true, false, true].forEach(function (clone) {
+    INS.forEach(function (it, i) { insTrack.appendChild(insCard(it, i, clone)); });
   });
 
   /* ── 1. 섹션 리빌: 10% 보이면 아래에서 24px 올라오며 0.7초 페이드 ── */
@@ -322,28 +329,70 @@
     dock.style.pointerEvents = reached ? 'auto' : 'none';
   }
 
-  /* ── 8. 가로 슬라이드 화살표 ── */
+  /* ── 8. 가로 슬라이드 (사용자 요청으로 원본에서 변경): 끝없이 넘기기
+          화살표는 항상 켜짐(카드 1장씩), 트랙패드 가로 스와이프·마우스 드래그·터치 모두 가능 ── */
   var arrows = document.querySelectorAll('.ins-arrow');
+  function insStep() {
+    var card = insTrack.querySelector('.ins-card-new');
+    var gap = parseFloat(getComputedStyle(insTrack).columnGap) || 16;
+    return card ? card.getBoundingClientRect().width + gap : 336;
+  }
+  function insSetW() { return insStep() * INS.length; }
+  function jumpTo(x) {   // 스냅 끄고 순간이동 → 다시 켬
+    insTrack.style.scrollSnapType = 'none';
+    insTrack.scrollLeft = x;
+    requestAnimationFrame(function () { if (!dragging) insTrack.style.scrollSnapType = ''; });
+  }
+  function recenter() {
+    var w = insSetW(), x = insTrack.scrollLeft;
+    if (x < w * .5) jumpTo(x + w);
+    else if (x > w * 1.5) jumpTo(x - w);
+  }
   function arrowState() {
-    var canPrev = insTrack.scrollLeft > 4;
-    var canNext = insTrack.scrollLeft + insTrack.clientWidth < insTrack.scrollWidth - 4;
-    [canPrev, canNext].forEach(function (on, k) {
-      var b = arrows[k];
-      b.disabled = !on;
-      b.style.color = on ? 'var(--fg-1)' : 'rgba(10,10,10,.25)';
-      b.style.cursor = on ? 'pointer' : 'default';
-    });
+    arrows.forEach(function (b) { b.disabled = false; b.style.color = 'var(--fg-1)'; b.style.cursor = 'pointer'; });
   }
   arrows.forEach(function (b) {
     b.addEventListener('click', function () {
-      var card = insTrack.querySelector('.ins-card-new');
-      var gap = parseFloat(getComputedStyle(insTrack).columnGap) || 16;
-      var step = card ? card.getBoundingClientRect().width + gap : 336;
-      insTrack.scrollBy({ left: parseInt(b.dataset.dir, 10) * step, behavior: 'smooth' });
+      recenter();
+      insTrack.scrollBy({ left: parseInt(b.dataset.dir, 10) * insStep(), behavior: 'smooth' });
     });
   });
-  insTrack.addEventListener('scroll', arrowState, { passive: true });
-  insTrack.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); }, { passive: false });
+  var insIdle;
+  insTrack.addEventListener('scroll', function () {
+    clearTimeout(insIdle);
+    insIdle = setTimeout(function () { if (!dragging) recenter(); }, 140);
+  }, { passive: true });
+  // 트랙패드 가로 스와이프는 그대로 가로 스크롤 (브라우저 뒤로가기 제스처만 막음)
+  insTrack.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); insTrack.scrollLeft += e.deltaX; }
+  }, { passive: false });
+  // 마우스로 잡고 끌기
+  var dragging = false, moved = false, sx = 0, sl = 0;
+  insTrack.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; moved = false; sx = e.clientX; sl = insTrack.scrollLeft;
+    insTrack.style.scrollSnapType = 'none';
+    insTrack.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - sx;
+    if (Math.abs(dx) > 4) moved = true;
+    insTrack.scrollLeft = sl - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!dragging) return;
+    dragging = false;
+    insTrack.style.cursor = '';
+    var step = insStep(), x = insTrack.scrollLeft;
+    insTrack.scrollTo({ left: Math.round(x / step) * step, behavior: 'smooth' });   // 가장 가까운 카드에 맞춤
+    setTimeout(function () { insTrack.style.scrollSnapType = ''; recenter(); }, 450);
+  });
+  insTrack.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  // 시작 위치 = 가운데(원본) 묶음 첫 카드
+  insTrack.style.scrollBehavior = 'auto';
+  jumpTo(insSetW());
+  window.addEventListener('load', function () { if (insTrack.scrollLeft < insStep()) jumpTo(insSetW()); });
 
   /* ── 맨 위로 ── */
   document.getElementById('toTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
