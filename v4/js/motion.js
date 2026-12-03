@@ -55,18 +55,42 @@
     wg.appendChild(a);
   });
 
-  // 키워드 롤링: 같은 목록 2번 (translateX -50% 무한 반복용)
-  document.querySelectorAll('.mq-track').forEach(function (track) {
-    var list = D[track.dataset.list] || [];
-    for (var k = 0; k < 2; k++) list.forEach(function (it) {
-      var cell = document.createElement('div');
-      cell.style.cssText = 'flex-shrink:0;display:flex;align-items:center;justify-content:center;height:52px;min-width:120px;margin-right:56px';
-      cell.innerHTML = it.img
-        ? '<img src="' + it.img + '" alt="' + (it.text || '') + '" style="max-width:120px;max-height:52px;width:auto;height:auto;display:block">'
-        : '<span class="bgo-marquee-word">' + it.text + '</span>';
-      track.appendChild(cell);
+  // 키워드 롤링 (사용자 요청으로 원본에서 변경): 끊기지 않게 한 묶음이 화면 너비보다 길어질 때까지 목록을 반복하고,
+  // 그 묶음을 2번 붙여 translateX -50% 무한 반복. 단어 사이 간격 72px로 고르게, 속도는 원본(초당 약 17.6 / 14.8px) 유지
+  var MQ_SPEED = { clientsTop: 17.6, clientsBottom: 14.8 };
+  function cellHTML(it) {
+    return it.img
+      ? '<img src="' + it.img + '" alt="' + (it.text || '') + '" style="max-width:120px;max-height:52px;width:auto;height:auto;display:block">'
+      : '<span class="bgo-marquee-word">' + it.text + '</span>';
+  }
+  function buildMarquee() {
+    document.querySelectorAll('.mq-track').forEach(function (track) {
+      var list = D[track.dataset.list] || [];
+      if (!list.length) return;
+      track.innerHTML = '';
+      var set = document.createElement('div');
+      set.style.cssText = 'display:flex;flex-shrink:0;align-items:center';
+      track.appendChild(set);
+      var need = window.innerWidth + 200, guard = 0;
+      do {
+        list.forEach(function (it) {
+          var cell = document.createElement('div');
+          cell.style.cssText = 'flex-shrink:0;display:flex;align-items:center;justify-content:center;height:52px;padding:0 36px';
+          cell.innerHTML = cellHTML(it);
+          set.appendChild(cell);
+        });
+      } while (set.offsetWidth < need && ++guard < 10);
+      track.appendChild(set.cloneNode(true));
+      track.style.animationDuration = (set.offsetWidth / (MQ_SPEED[track.dataset.list] || 16)) + 's';
     });
+  }
+  buildMarquee();
+  var mqW = window.innerWidth, mqT;
+  window.addEventListener('resize', function () {
+    clearTimeout(mqT);
+    mqT = setTimeout(function () { if (Math.abs(window.innerWidth - mqW) > 40) { mqW = window.innerWidth; buildMarquee(); } }, 200);
   });
+  if (document.fonts) document.fonts.ready.then(buildMarquee);
 
   // 가로 슬라이드 카드
   var insTrack = document.getElementById('insTrack');
