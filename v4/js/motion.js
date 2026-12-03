@@ -189,7 +189,7 @@
   }
 
   /* 배경 전환 (사용자 요청으로 원본에서 변경): 마지막 줄 고정이 풀리는 순간(top 120)부터 0.2화면 동안 검정→흰색.
-     성과 수치 제목은 배경이 다 흰색이 된 다음에 화면 아래로 들어오도록 섹션 위 여백을 화면 높이에 맞춰 계산 */
+     성과 수치 제목은 배경 전환이 시작될 때 화면 아래로 들어오도록 섹션 위 여백을 화면 높이에 맞춰 계산 */
   var BG_RANGE = .2;
   var lastTxt = rows.length ? Array.prototype.slice.call(rows[rows.length - 1].querySelectorAll('.wt-text > *')) : [];
   function fitKpiGap() {
@@ -200,12 +200,12 @@
     var unpinTop = wt.getBoundingClientRect().bottom + y - rows[rows.length - 1].offsetHeight;  // 고정이 풀린 뒤 마지막 줄 위치
     var h2 = kpiSec.querySelector('h2').getBoundingClientRect().top + y;
     var d0 = h2 - unpinTop - (cur - 100);
-    var extra = Math.max(0, vh - 120 + BG_RANGE * vh - d0 + 20);
+    var extra = Math.max(0, vh - 120 - d0);   // 배경 전환이 시작될 때 제목이 화면 아래 끝에서 등장
     sec.style.paddingTop = (100 + extra) + 'px';
   }
 
   /* ── 4. 성과 수치 (사용자 요청으로 원본에서 변경):
-          배경이 흰색이 된 뒤 제목이 화면 92% 위로 들어오면 시작.
+          배경 전환이 시작되고 제목이 화면 92% 위로 들어오면 시작.
           제목 → 숫자 4개를 0.22초 간격으로 0.9초 페이드업, 숫자는 등장과 함께 1.2초 카운트업 ── */
   function countUp(el, dur) {
     var to = parseFloat(el.dataset.value), suf = el.dataset.suffix || '', pre = el.dataset.prefix || '';
@@ -223,7 +223,7 @@
     if (kpiDone) return;
     var r = kpiSec.getBoundingClientRect(), vh = window.innerHeight;
     var h = kpiSec.querySelector('h2').getBoundingClientRect();
-    if (!((bgT >= .98 && h.top < .92 * vh) || r.top < 0)) return;
+    if (!((bgT > 0 && h.top < .92 * vh) || r.top < 0)) return;
     kpiDone = true;
     Array.prototype.forEach.call(kpiSteps, function (el, i) {
       setTimeout(function () {
