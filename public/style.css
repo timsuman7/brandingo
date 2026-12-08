@@ -300,6 +300,35 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
 .refs__more { display: flex; justify-content: center; margin-top: 48px; }
 .refs__more[hidden] { display: none; }
 
+/* 메인의 작업물: 접힌 흰 카드, 올리면 파랗게 펼쳐짐 */
+.acc { --closed: 104px; --gap: 14px; container-type: inline-size; display: flex; gap: var(--gap); height: 460px; }
+.acc__item {
+  position: relative; overflow: hidden; flex: 0 1 var(--closed); min-width: 0;
+  border-radius: 24px; background: #fff; cursor: pointer;
+  transition: flex-grow .6s var(--ease), background .4s;
+}
+.acc__item.is-on { flex-grow: 1; background: var(--blue); color: #fff; cursor: default; }
+.js .acc:not(.in) .acc__item { opacity: 0; }
+.acc.in .acc__item { animation: up .8s var(--ease) both; animation-delay: calc(var(--i) * .12s); }
+.acc__tab { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 32px 0; transition: opacity .25s; }
+.acc__tab b { writing-mode: vertical-rl; font-size: 17px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+.acc__tab span { color: var(--blue); font-size: 14px; font-weight: 800; }
+/* 펼쳐지는 동안 글이 다시 줄바꿈되지 않게, 내용 너비는 처음부터 다 펼친 크기로 고정 */
+.acc__body {
+  position: absolute; top: 0; left: 0; height: 100%;
+  width: calc(100cqw - (var(--n) - 1) * (var(--closed) + var(--gap)));
+  display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 100%; gap: 24px;
+  padding: 24px 24px 24px 40px; opacity: 0; transition: opacity .25s;
+}
+.is-on .acc__tab { opacity: 0; }
+.is-on .acc__body { opacity: 1; transition: opacity .4s .2s; }
+.acc__text { align-self: center; }
+.acc__text span { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; }
+.acc__text h3 { margin-top: 14px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; }
+.acc__text p { margin-top: 12px; font-size: 15px; color: rgba(255,255,255,.8); }
+.acc__img { overflow: hidden; border-radius: 16px; min-height: 0; }
+.acc__img img { width: 100%; height: 100%; object-fit: cover; }
+
 /* 6. 마무리 */
 .end { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--night); color: #fff; }
 .end__bg { position: absolute; inset: 0; background: url(img/closing.jpg) right center / cover no-repeat; }
@@ -322,6 +351,9 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
   .areas { grid-template-columns: repeat(2, 1fr); }
   .area { min-height: 520px; }
   .area__obj { width: 62%; }
+  .acc { --closed: 84px; }
+  .acc__body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 20px; padding: 28px 20px 20px; }
+  .acc__text { padding: 0 8px; }
 }
 
 @media (max-width: 900px) {
@@ -345,6 +377,17 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
   .head--center { align-items: center; }
   .intro__grid { grid-template-columns: 1fr; padding-top: 40px; }
   .refs { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  /* 좁은 화면: 위아래로 쌓고, 누르면 펼쳐진다 */
+  .acc { --gap: 10px; flex-direction: column; height: auto; }
+  .acc__item { flex: none; }
+  .acc__item.is-on { flex-grow: 0; }
+  .acc__tab { position: static; flex-direction: row; padding: 20px 22px; }
+  .acc__tab b { writing-mode: horizontal-tb; letter-spacing: 0; }
+  .acc__body { position: static; display: none; width: auto; height: auto; grid-template-columns: 1fr; grid-template-rows: auto; gap: 20px; padding: 24px 16px 16px; }
+  .acc__text { padding: 0 8px; }
+  .acc__img { aspect-ratio: 3 / 2; }
+  .is-on .acc__tab { display: none; }
+  .is-on .acc__body { display: grid; }
   .craft { grid-template-columns: 1fr; }
   .end { align-items: flex-start; padding-top: 120px; }
   .end__bg { background-position: 70% bottom; }

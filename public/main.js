@@ -39,33 +39,32 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 $$('.rise').forEach((el) => io.observe(el));
 
-/* 작업물: 분류 탭 + 카드 (목록은 works.js) */
+/* 작업물 (목록은 works.js): 카드가 하나씩 올라오고, 마우스를 올린 카드가 펼쳐진다 */
 const CAT = { identity: 'BRAND IDENTITY', creative: 'BRAND CREATIVE', pr: 'PR & MEDIA', awards: 'BRAND AWARDS' };
-const FIRST = 6;
+const MAX = 5; // 한 번에 보여줄 카드 수. 나머지는 Works 페이지에서
 const refs = $('#refs');
-const more = $('#refsMore');
-let cat = 'all';
-let open = false;
 
-function renderWorks() {
-  const list = (window.BGO_WORKS || []).filter((w) => cat === 'all' || w.cat === cat);
-  const shown = open ? list : list.slice(0, FIRST);
-  refs.innerHTML = shown.map((w, i) => `
-    <li class="ref" style="animation-delay:${(i % FIRST) * 60}ms">
-      <div class="ref__img"><img src="${w.thumb}" alt="${w.title} 컨셉 시안" loading="lazy" width="720" height="480"></div>
-      <span class="ref__cat">${CAT[w.cat]}</span>
-      <h3>${w.title}</h3>
-      <p>${w.desc}</p>
-    </li>`).join('');
-  more.parentElement.hidden = open || list.length <= FIRST;
+function setCat(cat) {
+  const list = (window.BGO_WORKS || []).filter((w) => cat === 'all' || w.cat === cat).slice(0, MAX);
+  refs.innerHTML = `<ul class="acc" style="--n:${list.length}">${list.map((w, i) => `
+    <li class="acc__item${i ? '' : ' is-on'}" style="--i:${i}" tabindex="0">
+      <div class="acc__tab" aria-hidden="true"><b>${w.title}</b><span>0${i + 1}</span></div>
+      <div class="acc__body">
+        <div class="acc__text"><span>${CAT[w.cat]}</span><h3>${w.title}</h3><p>${w.desc}</p></div>
+        <div class="acc__img"><img src="${w.thumb}" alt="${w.title} 컨셉 시안" loading="lazy" width="720" height="480"></div>
+      </div>
+    </li>`).join('')}</ul>`;
+
+  const items = [...refs.querySelectorAll('.acc__item')];
+  const openItem = (item) => items.forEach((li) => li.classList.toggle('is-on', li === item));
+  items.forEach((li) => ['mouseenter', 'focus', 'click'].forEach((type) => li.addEventListener(type, () => openItem(li))));
+  io.observe(refs.firstElementChild); // 화면에 보이면 .in 이 붙으면서 하나씩 올라온다
   $$('#filters button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === cat)));
 }
-function setCat(next) { cat = next; open = false; renderWorks(); }
 $$('#filters button').forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat)));
-more.addEventListener('click', () => { open = true; renderWorks(); });
 // 서비스 카드의 '레퍼런스 보기'는 해당 분류로 걸러서 보여준다
 $$('.area[data-go]').forEach((a) => a.addEventListener('click', () => setCat(a.dataset.go)));
-renderWorks();
+setCat('all');
 
 /* branding + go = brandingo */
 const name = $('#about');
