@@ -1,17 +1,9 @@
-/* About 페이지 전용 스크립트. main.js 는 메인 화면 요소가 있어야 돌아가서 따로 둔다. */
-
-/* 문의 받을 주소가 정해지면 여기에 넣으세요. (main.js 의 CONTACT_URL 과 같은 값)
-   비워두면 문의 버튼은 마무리 섹션으로 이동합니다. */
-const CONTACT_URL = '';
-
+/* About 페이지 전용 스크립트. 공통 동작은 sub.js */
+(() => {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-document.documentElement.classList.add('js');
-
-if (CONTACT_URL) $$('.js-contact').forEach((a) => { a.href = CONTACT_URL; });
 
 /* 히어로 모자이크: 6줄 x 4장 */
 const IMGS = ['noa_image', 'id_guide', 'drink', 'noa_landing', 'coffee', 'award_trophy', 'skincare', 'noa_detail', 'pr_studio', 'id_bakery', 'app', 'noa_film', 'award_badge', 'pr_news', 'noa_logo'];
@@ -26,52 +18,77 @@ if (!still) {
   });
 }
 
-/* 영어는 메인과 같은 서체로 (style.css 의 x-en). 상단 바와 작업 카드는 제외 */
-const EN = /([A-Za-z]+(?: [A-Za-z]+)*)/;
-const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-const texts = [];
-while (walker.nextNode()) {
-  const t = walker.currentNode;
-  if (EN.test(t.data) && !t.parentElement.closest('script, x-en, .gnb, .refs')) texts.push(t);
-}
-texts.forEach((t) => {
-  const box = document.createElement('x-t');
-  box.append(...t.data.split(EN).map((s, i) => {
-    if (i % 2 === 0) return s;
-    // 이 서체는 소문자 모양뿐이라 AI, SNS 같은 대문자 표기는 원래 서체로 둔다
-    if (s !== 'BRANDINGO' && s === s.toUpperCase()) return s;
-    const en = document.createElement('x-en');
-    en.textContent = s;
-    return en;
-  }));
-  t.replaceWith(box);
+/* 브랜딩고 소개 카드: 끝없이 넘기기 (화살표 · 가로 스와이프 · 마우스 드래그)
+   카드 묶음을 앞뒤로 하나씩 더 붙이고, 끝에 가까워지면 가운데 묶음의 같은 자리로 옮긴다 */
+const track = $('#insTrack');
+const cards = [...track.children];
+const copy = () => cards.map((card) => {
+  const c = card.cloneNode(true);
+  c.setAttribute('aria-hidden', 'true');
+  c.tabIndex = -1;
+  return c;
 });
+track.prepend(...copy());
+track.append(...copy());
 
-/* 등장 */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-$$('.rise').forEach((el) => io.observe(el));
+const step = () => cards[0].getBoundingClientRect().width + 16;
+let dragging = false;
+let moved = false;
+let startX = 0;
+let startLeft = 0;
+let idle;
+
+function jump(x) {
+  track.style.scrollSnapType = 'none';
+  track.scrollLeft = x;
+  requestAnimationFrame(() => { if (!dragging) track.style.scrollSnapType = ''; });
+}
+function recenter() {
+  const w = step() * cards.length;
+  if (track.scrollLeft < w * 0.5) jump(track.scrollLeft + w);
+  else if (track.scrollLeft > w * 1.5) jump(track.scrollLeft - w);
+}
+$$('.a-ins button').forEach((b) => b.addEventListener('click', () => {
+  recenter();
+  track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: still ? 'auto' : 'smooth' });
+}));
+track.addEventListener('scroll', () => {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (!dragging) recenter(); }, 140);
+}, { passive: true });
+track.addEventListener('pointerdown', (e) => {
+  moved = false;
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  dragging = true;
+  startX = e.clientX;
+  startLeft = track.scrollLeft;
+  track.style.scrollSnapType = 'none';
+});
+addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 4) moved = true;
+  track.scrollLeft = startLeft - dx;
+});
+addEventListener('pointerup', () => {
+  if (!dragging) return;
+  dragging = false;
+  track.scrollTo({ left: Math.round(track.scrollLeft / step()) * step(), behavior: still ? 'auto' : 'smooth' });
+  setTimeout(() => { track.style.scrollSnapType = ''; recenter(); }, 450);
+});
+// 끌어서 넘긴 직후에는 카드 링크가 눌리지 않게
+track.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+jump(step() * cards.length);
+addEventListener('load', () => jump(step() * cards.length));
 
 /* 스크롤 연동 */
-const gnb = $('#gnb');
-const themed = $$('[data-theme]');
 const reasons = $$('#reasons li');
 const big = $('#big');
 const bar = $('#bar');
-const end = $('#contact');
+const end = $('#end');
 
 function frame() {
   const vh = innerHeight;
-
-  const under = themed.find((s) => {
-    const r = s.getBoundingClientRect();
-    return r.top <= 36 && r.bottom > 36;
-  })?.dataset.theme;
-  gnb.classList.toggle('is-light', under === 'light');
-  gnb.classList.toggle('is-dark', under === 'dark' && scrollY > 40);
 
   // 하단 바: 첫 화면을 지나면 나오고 마무리 섹션에서는 숨긴다
   bar.classList.toggle('show', scrollY > vh * 0.7 && end.getBoundingClientRect().top > vh * 0.6);
@@ -99,3 +116,4 @@ const request = () => {
 addEventListener('scroll', request, { passive: true });
 addEventListener('resize', request);
 frame();
+})();

@@ -15,14 +15,17 @@
     <img class="w" src="img/logo_w.png" alt="brandingo">
     <img class="b" src="img/logo_b.png" alt="">
   </a>
-  <nav class="gnb__menu" aria-label="주요 메뉴">
+  <nav class="gnb__menu" id="menu" aria-label="주요 메뉴">
     <a href="about.html">About</a>
-    <a href="#service">Service</a>
-    <a href="#work">Works</a>
+    <a href="service.html">Service</a>
+    <a href="works.html">Works</a>
   </nav>
-  <a class="gnb__contact js-contact" href="#contact">Contact
-    <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg>
-  </a>
+  <div class="gnb__right">
+    <a class="gnb__contact" href="contact.html">Contact
+      <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg>
+    </a>
+    <button type="button" class="gnb__toggle" aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기"><i></i></button>
+  </div>
 </header>
 
 <main id="top">
@@ -34,7 +37,7 @@
       <h1><span>흩어진 브랜드를</span><span>하나로, <em>go.</em></span></h1>
       <p>브랜드를 만드는 일부터 알리는 일까지, 브랜딩고 한 팀이 끝까지 맡습니다.</p>
       <div class="hero__actions">
-        <a class="btn btn--light js-contact" href="#contact">프로젝트 문의</a>
+        <a class="btn btn--light" href="contact.html">프로젝트 문의</a>
         <a class="btn btn--ghost" href="#work">작업물 보기</a>
       </div>
     </div>
@@ -178,7 +181,7 @@
     <div class="end__copy">
       <h2>당신의 브랜드,<br>이제 <em>go</em> 할 차례.</h2>
       <p>이름만 있어도, 아직 아무것도 없어도 괜찮습니다.<br>상담에서 필요한 것부터 함께 정합니다.</p>
-      <a class="btn btn--light btn--lg js-contact" href="#contact">프로젝트 문의하기</a>
+      <a class="btn btn--light btn--lg" href="contact.html">프로젝트 문의하기</a>
     </div>
   </section>
 </main>
@@ -191,10 +194,10 @@
       <p>브랜딩부터 마케팅까지 맡는 브랜드 파트너</p>
     </div>
     <nav aria-label="하단 메뉴">
-      <a href="#about">브랜드</a>
-      <a href="#service">서비스</a>
-      <a href="#why">차별성</a>
-      <a href="#work">작업물</a>
+      <a href="about.html">브랜드</a>
+      <a href="service.html">서비스</a>
+      <a href="works.html">작업물</a>
+      <a href="contact.html">문의</a>
     </nav>
     <small>© 2026 BRANDINGO. All rights reserved.</small>
   </div>
@@ -202,5 +205,6 @@
 
 <script src="works.js"></script>
 <script src="main.js"></script>
+<script src="nav.js"></script>
 </body>
 </html>

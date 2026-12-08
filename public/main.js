@@ -1,7 +1,3 @@
-/* 문의 받을 주소가 정해지면 여기에 넣으세요. (구글폼·카카오톡 채널 주소, mailto: 등)
-   비워두면 '프로젝트 문의' 버튼은 마무리 섹션으로 이동합니다. */
-const CONTACT_URL = '';
-
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -9,8 +5,6 @@ const ease = (t) => 1 - Math.pow(1 - t, 3);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.documentElement.classList.add('js');
-
-if (CONTACT_URL) $$('.js-contact').forEach((a) => { a.href = CONTACT_URL; });
 
 /* 영어 서체: 영어 부분만 <x-en> 으로 감싼다 (모양은 style.css).
    바깥 <x-t> 는 flex 안에서 한 문장이 여러 칸으로 쪼개지지 않게 묶는 용도 */

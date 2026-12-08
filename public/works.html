@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works | 브랜딩고</title>
+<meta name="description" content="브랜드 아이덴티티, 크리에이티브, 언론홍보, 브랜드 어워즈 등 브랜딩고의 작업 방향을 보여주는 컨셉 시안.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+<link rel="stylesheet" href="works.css">
+</head>
+<body>
+
+<header class="gnb" id="gnb">
+  <a class="gnb__logo" href="index.html" aria-label="브랜딩고 메인으로">
+    <img class="w" src="img/logo_w.png" alt="brandingo">
+    <img class="b" src="img/logo_b.png" alt="">
+  </a>
+  <nav class="gnb__menu" id="menu" aria-label="주요 메뉴">
+    <a href="about.html">About</a>
+    <a href="service.html">Service</a>
+    <a href="works.html" aria-current="page">Works</a>
+  </nav>
+  <div class="gnb__right">
+    <a class="gnb__contact" href="contact.html">Contact
+      <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg>
+    </a>
+    <button type="button" class="gnb__toggle" aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기"><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="s-hero" data-theme="dark">
+    <h1>브랜딩고의 작업물</h1>
+    <p>이름과 로고부터 광고, 기사, 수상까지 브랜드가 고객을 만나는 장면들.</p>
+  </section>
+
+  <section class="w-list" data-theme="light">
+    <div class="wrap">
+      <div class="filters" role="tablist" aria-label="작업물 분류" id="filters">
+        <button type="button" role="tab" data-cat="all" aria-selected="true">ALL</button>
+        <button type="button" role="tab" data-cat="identity" aria-selected="false">BRAND IDENTITY</button>
+        <button type="button" role="tab" data-cat="creative" aria-selected="false">BRAND CREATIVE</button>
+        <button type="button" role="tab" data-cat="pr" aria-selected="false">PR &amp; MEDIA</button>
+        <button type="button" role="tab" data-cat="awards" aria-selected="false">BRAND AWARDS</button>
+      </div>
+      <ul class="refs" id="refs"></ul>
+      <p class="s-note">CONCEPT PROJECT · 모든 작업 이미지는 작업 방향을 보여주는 컨셉 시안입니다. 실제 레퍼런스는 상담 시 보여드립니다.</p>
+    </div>
+  </section>
+
+  <section class="end" data-theme="dark">
+    <div class="end__bg"></div>
+    <div class="end__copy">
+      <h2>다음 작업물은<br>당신의 브랜드.</h2>
+      <p>비슷한 작업이 필요하다면 편하게 알려주세요.</p>
+      <a class="btn btn--light btn--lg" href="contact.html">프로젝트 문의하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot__in">
+    <div>
+      <img src="img/logo_w.png" alt="brandingo">
+      <p>브랜딩부터 마케팅까지 맡는 브랜드 파트너</p>
+    </div>
+    <nav aria-label="하단 메뉴">
+      <a href="about.html">브랜드</a>
+      <a href="service.html">서비스</a>
+      <a href="works.html">작업물</a>
+      <a href="contact.html">문의</a>
+    </nav>
+    <small>© 2026 BRANDINGO. All rights reserved.</small>
+  </div>
+</footer>
+
+<dialog class="w-view" id="view" aria-labelledby="viewTitle">
+  <button type="button" class="w-view__close" aria-label="닫기">×</button>
+  <img src="img/ref_noa_logo.jpg" alt="">
+  <div class="w-view__body">
+    <span class="ref__cat"></span>
+    <h2 id="viewTitle"></h2>
+    <p></p>
+    <a class="btn" href="contact.html">비슷한 작업 문의하기</a>
+  </div>
+</dialog>
+
+<script src="works.js"></script>
+<script src="works-page.js"></script>
+<script src="nav.js"></script>
+<script src="sub.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* 서브 페이지 공통. 색·서체·버튼·상단 바·작업 카드·마무리·푸터는 style.css 를 그대로 쓴다. */
+
+/* 서브 페이지 첫 화면 */
+.s-hero {
+  padding: clamp(150px, 24vh, 240px) 24px clamp(72px, 11vh, 120px); text-align: center; color: #fff;
+  background: var(--night) url(img/hero.jpg) center / cover no-repeat;
+}
+.s-hero h1 { font-size: clamp(36px, 6vw, 80px); font-weight: 800; animation: up 1s var(--ease) both; }
+.s-hero p { margin-top: 22px; font-size: clamp(15px, 1.4vw, 19px); color: rgba(255,255,255,.75); animation: up 1s .16s both; }
+
+.s-note { font-size: 12px; line-height: 1.7; color: var(--mute); text-align: center; }
+
+@media (max-width: 620px) {
+  /* 좁은 화면에선 도형이 글자를 가리지 않게 어둡게 덮는다 */
+  .s-hero { background-image: linear-gradient(rgba(7,8,12,.55), rgba(7,8,12,.55)), url(img/hero.jpg); }
+}

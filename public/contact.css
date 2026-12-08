@@ -1,0 +1,54 @@
+/* Contact 페이지 전용 */
+.c-main { padding: var(--pad) 0; background: var(--mist); }
+.c-main__in { display: grid; grid-template-columns: 1fr 1.8fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+.c-side { position: sticky; top: 110px; }
+.c-side h2 { font-size: clamp(26px, 2.8vw, 36px); }
+.c-side ol { margin-top: 32px; counter-reset: step; }
+.c-side li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 18px 0; border-top: 1px solid #dcdfe8; }
+.c-side li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; }
+.c-side li b { font-weight: 800; }
+.c-side li span { font-size: 14px; color: var(--mute); }
+
+.c-form { padding: clamp(24px, 4vw, 52px); border-radius: var(--r); background: #fff; }
+.c-form fieldset { min-width: 0; border: 0; }
+.c-form fieldset + fieldset { margin-top: 40px; }
+.c-form legend { margin-bottom: 18px; font-size: 20px; font-weight: 800; }
+.c-form legend small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.c-field { display: block; font-size: 14px; font-weight: 700; }
+.c-field em { color: var(--blue); }
+.c-field input, .c-field select, .c-field textarea {
+  display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 14px 16px;
+  border: 1px solid #dcdfe8; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 400;
+}
+.c-field textarea { min-height: 160px; resize: vertical; }
+.c-field :focus { border-color: var(--blue); outline: 3px solid rgba(31,111,255,.2); outline-offset: 0; }
+
+.c-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.c-chips label { position: relative; }
+.c-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.c-chips span { display: block; padding: 11px 18px; border-radius: 99px; background: var(--mist); font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+.c-chips input:checked + span { background: var(--blue); color: #fff; }
+.c-chips input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.c-agree { margin-top: 32px; padding: 18px 20px; border-radius: 16px; background: var(--mist); font-size: 14px; }
+.c-agree label { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.c-agree input { width: 18px; height: 18px; flex: none; accent-color: var(--blue); }
+.c-agree p { margin-top: 8px; font-size: 12.5px; color: var(--mute); }
+.c-form > .btn { width: 100%; margin-top: 24px; border: 0; }
+
+.c-result { margin-top: 24px; padding: 24px; border-radius: 16px; border: 2px solid var(--blue); }
+.c-result[hidden], .c-result [hidden] { display: none; }
+.c-result b { display: block; font-size: 18px; font-weight: 800; }
+.c-result p { margin-top: 6px; font-size: 14px; color: var(--mute); }
+.c-result pre { max-height: 220px; margin-top: 16px; padding: 16px; overflow: auto; border-radius: 12px; background: var(--mist); font: inherit; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.c-result .btn { min-height: 44px; margin-top: 14px; border: 0; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .c-main__in { grid-template-columns: 1fr; }
+  .c-side { position: static; }
+}
+@media (max-width: 620px) {
+  .c-grid { grid-template-columns: 1fr; }
+}

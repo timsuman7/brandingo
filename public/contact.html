@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | 브랜딩고</title>
+<meta name="description" content="브랜딩, 디자인, 영상, 웹, 마케팅, 언론홍보 프로젝트를 브랜딩고에 문의하세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<header class="gnb" id="gnb">
+  <a class="gnb__logo" href="index.html" aria-label="브랜딩고 메인으로">
+    <img class="w" src="img/logo_w.png" alt="brandingo">
+    <img class="b" src="img/logo_b.png" alt="">
+  </a>
+  <nav class="gnb__menu" id="menu" aria-label="주요 메뉴">
+    <a href="about.html">About</a>
+    <a href="service.html">Service</a>
+    <a href="works.html">Works</a>
+  </nav>
+  <div class="gnb__right">
+    <a class="gnb__contact" href="contact.html" aria-current="page">Contact
+      <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg>
+    </a>
+    <button type="button" class="gnb__toggle" aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기"><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="s-hero" data-theme="dark">
+    <h1>당신의 브랜드,<br>이야기부터 들려주세요.</h1>
+    <p>아직 정해진 것이 없어도 괜찮습니다. 아는 만큼만 적어주세요.</p>
+  </section>
+
+  <section class="c-main" data-theme="light">
+    <div class="wrap c-main__in">
+      <aside class="c-side">
+        <h2>문의하면<br>이렇게 진행돼요</h2>
+        <ol>
+          <li><b>문의 남기기</b><span>필요한 서비스와 상황을 적어주세요.</span></li>
+          <li><b>상담</b><span>내용을 확인하고 연락드려 방향을 정리합니다.</span></li>
+          <li><b>제안</b><span>작업 범위, 일정, 견적을 안내해 드립니다.</span></li>
+          <li><b>시작</b><span>확정되면 기획부터 차례로 진행합니다.</span></li>
+        </ol>
+      </aside>
+
+      <form class="c-form" id="form">
+        <fieldset>
+          <legend>필요한 서비스<small>여러 개 선택할 수 있어요</small></legend>
+          <div class="c-chips"><label><input type="checkbox" name="service" value="브랜딩" data-key="branding"><span>브랜딩</span></label><label><input type="checkbox" name="service" value="그래픽 디자인" data-key="design"><span>그래픽 디자인</span></label><label><input type="checkbox" name="service" value="영상 제작" data-key="video"><span>영상 제작</span></label><label><input type="checkbox" name="service" value="웹 제작" data-key="web"><span>웹 제작</span></label><label><input type="checkbox" name="service" value="AI 콘텐츠 제작" data-key="ai"><span>AI 콘텐츠 제작</span></label><label><input type="checkbox" name="service" value="SNS 운영" data-key="sns"><span>SNS 운영</span></label><label><input type="checkbox" name="service" value="마케팅" data-key="marketing"><span>마케팅</span></label><label><input type="checkbox" name="service" value="언론홍보" data-key="pr"><span>언론홍보</span></label><label><input type="checkbox" name="service" value="브랜드어워즈" data-key="awards"><span>브랜드어워즈</span></label><label><input type="checkbox" name="service" value="아직 잘 모르겠어요" data-key="unsure"><span>아직 잘 모르겠어요</span></label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>기본 정보</legend>
+          <div class="c-grid">
+            <label class="c-field">이름 <em>*</em><input name="name" autocomplete="name" required></label>
+            <label class="c-field">상호 · 브랜드명<input name="brand" autocomplete="organization"></label>
+            <label class="c-field">연락처 <em>*</em><input name="phone" type="tel" autocomplete="tel" pattern="[0-9+\- ]{8,}" title="숫자와 - 만 8자 이상 입력해 주세요" placeholder="010-0000-0000" required></label>
+            <label class="c-field">이메일<input name="email" type="email" autocomplete="email"></label>
+            <label class="c-field">사업 유형<select name="type"><option value="">선택해 주세요</option><option>신규 창업 준비</option><option>소상공인 · 자영업</option><option>프랜차이즈</option><option>온라인 쇼핑몰</option><option>제품 제조사</option><option>스타트업</option><option>중소기업</option><option>리브랜딩이 필요한 기업</option><option>기타</option></select></label>
+            <label class="c-field">희망 일정<input name="schedule" placeholder="예: 3월 오픈 전까지"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>문의 내용</legend>
+          <label class="c-field">어떤 도움이 필요하신가요? <em>*</em><textarea name="message" required placeholder="업종, 지금 상황, 만들고 싶은 것 등을 자유롭게 적어주세요."></textarea></label>
+        </fieldset>
+
+        <div class="c-agree">
+          <label><input type="checkbox" required>개인정보 수집 · 이용에 동의합니다. (필수)</label>
+          <p>수집 항목: 이름, 연락처, 문의 내용 (선택: 상호, 이메일, 사업 유형, 희망 일정)<br>이용 목적: 문의 확인 및 상담 회신 · 보유 기간: 상담 목적 달성 후 지체 없이 파기<br>동의하지 않을 수 있으며, 이 경우 문의 접수가 어렵습니다.</p>
+        </div>
+        <button type="submit" class="btn btn--lg">문의 보내기</button>
+
+        <div class="c-result" id="result" role="status" hidden>
+          <b></b>
+          <p></p>
+          <pre></pre>
+          <button type="button" class="btn" id="copy">작성한 내용 복사</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot__in">
+    <div>
+      <img src="img/logo_w.png" alt="brandingo">
+      <p>브랜딩부터 마케팅까지 맡는 브랜드 파트너</p>
+    </div>
+    <nav aria-label="하단 메뉴">
+      <a href="about.html">브랜드</a>
+      <a href="service.html">서비스</a>
+      <a href="works.html">작업물</a>
+      <a href="contact.html">문의</a>
+    </nav>
+    <small>© 2026 BRANDINGO. All rights reserved.</small>
+  </div>
+</footer>
+
+<script src="contact.js"></script>
+<script src="nav.js"></script>
+<script src="sub.js"></script>
+</body>
+</html>
