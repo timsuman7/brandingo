@@ -10,7 +10,7 @@
   const texts = [];
   while (walker.nextNode()) {
     const t = walker.currentNode;
-    if (EN.test(t.data) && !t.parentElement.closest('script, x-en, .gnb, .refs, form, dialog')) texts.push(t);
+    if (EN.test(t.data) && !t.parentElement.closest('script, x-en, .gnb, .refs, form, dialog, .btm, .sticky-float-bar')) texts.push(t);
   }
   texts.forEach((t) => {
     const box = document.createElement('x-t');

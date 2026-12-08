@@ -1,0 +1,69 @@
+/* Service · Works · Contact 의 하단. About 하단(about-base.css)과 같은 값 */
+.btm, .sticky-float-bar {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --body-md: 400 16px/1.75 var(--font-sans);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 9999px;
+  --fg-1: #1a1a1a; --fg-on-dark-1: #fff; --bg: #fff; --bg-elev: #f9f9f9; --bg-dark: #0a0a0a;
+  --btn-primary: #1f6fff; --primary-600: #1a5ce0; --on-brand: #fff;
+  font-family: var(--font-sans); letter-spacing: -.005em;
+}
+.btm { background: #fff; color: var(--fg-1); }
+.btm svg, .sticky-float-bar svg { display: block; flex: none; }
+
+.sticky-float-bar{z-index:40;border-radius:var(--r-xl);white-space:nowrap;justify-content:space-between;align-items:center;gap:0;width:700px;padding:20px 20px 20px 28px;transition:opacity .25s,transform .25s;display:flex;position:fixed;bottom:28px;left:50%}
+.sticky-float-bar[data-theme=light]{background:#fff;box-shadow:0 8px 40px #00000024,0 2px 12px #00000014}
+.sticky-float-bar[data-theme=dark]{background:var(--bg-dark);box-shadow:0 8px 40px #00000052,0 2px 12px #0003}
+.sticky-float-bar[data-theme=dark] .sticky-float-desc,.sticky-inline-bar .sticky-float-desc{color:var(--fg-on-dark-1)}
+.sticky-float-bar[data-theme=light] .sticky-float-desc{color:var(--fg-1)}
+.sticky-float-desc{font:600 15px/1.4 var(--font-sans);letter-spacing:-.01em;text-align:left;padding-right:20px;transition:color .3s}
+.sticky-float-primary{border-radius:var(--r-md);background:var(--btn-primary);color:var(--on-brand);font:500 14px/1 var(--font-sans);cursor:pointer;white-space:nowrap;border:none;align-items:center;gap:8px;padding:12px 18px;text-decoration:none;transition:background .2s;display:inline-flex}
+.sticky-float-primary:hover{background:var(--primary-600)}
+.sticky-float-gray,.sticky-float-primary{line-height:16px}
+.sticky-float-bar[data-theme=dark] .sticky-float-gray,.sticky-inline-bar .sticky-float-gray{color:var(--fg-on-dark-1);background:#fff3}
+.sticky-float-bar[data-theme=dark] .sticky-float-gray:hover,.sticky-inline-bar .sticky-float-gray:hover{background:#ffffff47}
+.sticky-float-bar[data-theme=light] .sticky-float-gray{color:var(--fg-1);background:#0000001a}
+.sticky-float-bar[data-theme=light] .sticky-float-gray:hover{background:#00000026}
+.sticky-float-gray{border-radius:var(--r-md);font:500 14px/1 var(--font-sans);cursor:pointer;white-space:nowrap;border:none;align-items:center;gap:6px;padding:12px 18px;text-decoration:none;transition:background .2s,color .3s;display:inline-flex}
+.sticky-inline-bar{background:var(--bg-dark);border-radius:var(--r-xl);white-space:nowrap;align-items:center;gap:0;padding:20px 20px 20px 28px;display:inline-flex;box-shadow:0 8px 40px #00000052,0 2px 12px #0003}
+.sticky-inline-bar[data-theme=light]{background:#fff;box-shadow:0 8px 40px #00000047,0 2px 12px #00000029}
+.sticky-inline-bar[data-theme=light] .sticky-float-desc{color:var(--fg-1)}
+.sticky-inline-bar[data-theme=light] .sticky-float-gray{color:var(--fg-1);background:#0a0a0a14}
+.sticky-inline-bar[data-theme=light] .sticky-float-gray:hover{background:#0a0a0a24}
+.section-title{font:700 clamp(26px, 2.8vw, 42px)/1.35 var(--font-display);letter-spacing:-.02em;margin:0}
+
+@media (max-width:1023px) {
+  .sticky-float-desc,.sticky-inline-bar .sticky-float-desc{display:none!important}
+  .sticky-float-bar{justify-content:center!important;width:auto!important;padding:20px!important}
+  .sticky-inline-bar{justify-content:center!important}
+}
+@media (max-width:767px) {
+  .sticky-float-bar{padding:7px!important;bottom:20px!important}
+  .sticky-float-bar,.sticky-inline-bar{border-radius:18px!important}
+  .sticky-float-primary,.sticky-float-gray{padding:14px!important;font-size:13px!important}
+  .sticky-float-gray,.sticky-float-primary{border-radius:11px!important}
+  .sticky-inline-dock{bottom:20px!important}
+  .sticky-inline-bar{padding:7px!important}
+}
+@media (max-width:767px) {
+  .footer-grid{grid-template-columns:1fr 1fr!important;gap:28px!important}
+  .footer-bottom{justify-content:space-between!important;align-items:flex-end!important;gap:16px!important;display:flex!important}
+  .footer-bottom button{flex-shrink:0!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important}
+  .footer-spacer{display:none!important}
+  .footer-info{text-align:left!important;align-items:flex-start!important}
+  .footer-info>div:last-child{justify-content:flex-start!important}
+  .footer-logo-col{grid-column:1/-1!important}
+}
+@media (min-width:768px) and (max-width:1023px) {
+  .footer-grid{grid-template-columns:1fr 1fr 1fr!important;gap:32px!important}
+  .footer-logo-col{grid-column:1/-1!important}
+  .footer-bottom{justify-content:flex-end!important;align-items:flex-end!important;display:flex!important;position:relative!important}
+  .footer-spacer{display:none!important}
+  .footer-info{text-align:center!important;white-space:nowrap!important;align-items:center!important;position:absolute!important;bottom:0!important;left:50%!important;transform:translate(-50%)!important}
+  .footer-info>div:last-child{justify-content:center!important}
+}
+
+@media (max-width: 767px) {
+  .btm section, .btm footer { padding-left: 16px !important; padding-right: 16px !important; }
+  .br-wide { display: none; }
+}

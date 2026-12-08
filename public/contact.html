@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="sub.css">
+<link rel="stylesheet" href="bottom.css">
 <link rel="stylesheet" href="contact.css">
 </head>
 <body>
@@ -90,24 +91,55 @@
 
 </main>
 
-<footer class="foot" data-theme="dark">
-  <div class="wrap foot__in">
-    <div>
-      <img src="img/logo_w.png" alt="brandingo">
-      <p>브랜딩부터 마케팅까지 맡는 브랜드 파트너</p>
+<!-- 하단: About 과 같은 마무리 + 푸터 (bottom.css · bottom.js) -->
+<div class="btm" data-theme="light">
+<div class="rise">
+  <footer style="background:var(--bg-elev);color:var(--fg-1);padding:26px 24px 48px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="footer-grid" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;padding-top:20px">
+        <div class="footer-logo-col" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <a href="#top" style="display:block;padding-top:13px"><img alt="BRANDINGO" src="img/logo_b.png" style="height:30px;width:auto;display:block"></a>
+        </div>
+        <div>
+          <div style="font:700 14px/1 var(--font-sans);letter-spacing:-.01em;color:var(--fg-1);margin-bottom:24px">패키지</div>
+          <a href="about.html#services" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">로고</a>
+          <a href="about.html#services" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">AI 이미지</a>
+          <a href="about.html#services" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">상세페이지</a>
+          <a href="about.html#services" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">랜딩</a>
+          <a href="about.html#services" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">AI 영상</a>
+        </div>
+        <div>
+          <div style="font:700 14px/1 var(--font-sans);letter-spacing:-.01em;color:var(--fg-1);margin-bottom:24px">브랜딩고</div>
+          <a href="about.html#why" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">한 팀인 이유</a>
+          <a href="works.html" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">결과물</a>
+          <a href="about.html#insights" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block;text-decoration:none">자주 묻는 질문</a>
+        </div>
+        <div>
+          <div style="font:700 14px/1 var(--font-sans);letter-spacing:-.01em;color:var(--fg-1);margin-bottom:24px">옵션</div>
+          <span style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block">언론홍보</span>
+          <span style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:14px;display:block">브랜드 어워즈</span>
+        </div>
+        <div>
+          <div style="font:700 14px/1 var(--font-sans);letter-spacing:-.01em;color:var(--fg-1);margin-bottom:24px">연락</div>
+          <a href="contact.html" style="font:400 14px/1 var(--font-sans);color:rgba(10,10,10,.5);margin-bottom:18px;display:block;text-decoration:none">프로젝트 문의하기</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="display:grid;grid-template-columns:1.4fr 4fr auto;padding-top:20px;align-items:end;gap:24px">
+        <div class="footer-spacer"></div>
+        <div class="footer-info" style="display:flex;flex-direction:column;gap:0">
+          <!-- 사업자 정보(상호 · 대표자 · 주소 · 사업자등록번호)는 확정되면 이 자리에 -->
+          <div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font:400 13px/1.4 var(--font-sans);color:rgba(10,10,10,.45)"><span>로고부터 이미지, 상세페이지, 랜딩, 영상까지 한 팀이 만드는 브랜드 파트너</span><span>© 2026 BRANDINGO. All Rights Reserved.</span></div>
+        </div>
+        <button id="toTop" aria-label="맨 위로" style="width:56px;height:56px;border-radius:var(--r-full);background:#E6E6E6;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fg-1);transition:background .2s ease, transform .2s ease"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+      </div>
     </div>
-    <nav aria-label="하단 메뉴">
-      <a href="about.html">브랜드</a>
-      <a href="service.html">서비스</a>
-      <a href="works.html">작업물</a>
-      <a href="contact.html">문의</a>
-    </nav>
-    <small>© 2026 BRANDINGO. All rights reserved.</small>
-  </div>
-</footer>
+  </footer>
+</div>
+</div>
 
 <script src="contact.js"></script>
 <script src="nav.js"></script>
 <script src="sub.js"></script>
+<script src="bottom.js"></script>
 </body>
 </html>
