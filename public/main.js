@@ -12,6 +12,31 @@ document.documentElement.classList.add('js');
 
 if (CONTACT_URL) $$('.js-contact').forEach((a) => { a.href = CONTACT_URL; });
 
+/* 영어 서체: 영어 부분만 <x-en> 으로 감싼다 (모양은 style.css).
+   바깥 <x-t> 는 flex 안에서 한 문장이 여러 칸으로 쪼개지지 않게 묶는 용도 */
+// 이 서체는 . , & 같은 기호가 빈칸으로 나오므로 글자와 띄어쓰기만 감싼다
+const EN = /([A-Za-z]+(?: [A-Za-z]+)*)/;
+function useEnFont(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) {
+    const t = walker.currentNode;
+    // 상단 바(About 처럼 대문자 필요), 서비스 카드, AI 박스, 작업물은 원래 서체 그대로
+    if (EN.test(t.data) && !t.parentElement.closest('script, x-en, .gnb, .areas, .craft, .work')) texts.push(t);
+  }
+  texts.forEach((t) => {
+    const box = document.createElement('x-t');
+    box.append(...t.data.split(EN).map((s, i) => {
+      if (i % 2 === 0) return s;
+      const en = document.createElement('x-en');
+      en.textContent = s;
+      return en;
+    }));
+    t.replaceWith(box);
+  });
+}
+useEnFont(document.body);
+
 /* 등장 */
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -134,6 +159,6 @@ const request = () => {
 };
 addEventListener('scroll', request, { passive: true });
 addEventListener('resize', () => { measure(); request(); });
-document.fonts.ready.then(() => { measure(); frame(); });
 measure();
 frame();
+document.fonts.ready.then(() => { measure(); frame(); });

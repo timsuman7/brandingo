@@ -1,3 +1,11 @@
+/* 영어 전용 서체. 영어 글자는 main.js 가 <x-en> 으로 감싼다 */
+@font-face {
+  font-family: "Godo Rounded";
+  src: url(fonts/godoRounded-R.ttf) format("truetype");
+  font-weight: 100 900; /* 브라우저가 가짜 볼드를 덧입히지 않도록 */
+  font-display: swap;
+}
+
 :root {
   --night: #07080c;
   --ink: #101218;
@@ -22,6 +30,13 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+/* 피그마의 '외부 1px / 70px' 외곽선. CSS 외곽선은 절반이 안쪽이라 2px / 70px */
+x-en {
+  font-family: "Godo Rounded", "Pretendard Variable", Pretendard, sans-serif;
+  font-size: 1.15em; /* 소문자 모양뿐이라 한글 옆에서 작아 보이는 것 보정 */
+  letter-spacing: -0.01em;
+  -webkit-text-stroke: 0.029em currentColor;
+}
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -42,7 +57,6 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
   transition: transform .25s, background .25s;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn--sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
 .btn--lg { min-height: 62px; padding: 0 40px; font-size: 18px; }
 .btn--light { background: #fff; color: var(--night); }
 .btn--ghost { background: rgba(255,255,255,.12); backdrop-filter: blur(10px); }
@@ -62,6 +76,21 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
 .gnb__menu { display: flex; gap: 36px; font-size: 15px; font-weight: 600; position: absolute; left: 50%; translate: -50% 0; }
 .gnb__menu a { opacity: .75; }
 .gnb__menu a:hover { opacity: 1; }
+/* Contact 알약 버튼: 어두운 배경에선 흰색, 밝은 배경에선 검정 */
+.gnb__contact {
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 44px; padding: 0 22px 0 24px; border-radius: 99px;
+  background: #fff; color: var(--ink); font-size: 15px; font-weight: 600;
+  transition: background .3s, color .3s, translate .25s;
+}
+.gnb.is-light .gnb__contact { background: var(--ink); color: #fff; }
+.gnb__contact:hover { translate: 0 -2px; }
+.gnb__contact svg {
+  width: 16px; height: 12px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: translate .3s var(--ease);
+}
+.gnb__contact:hover svg { translate: 3px 0; }
 
 /* 공통 제목 */
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 64px; }
@@ -84,7 +113,15 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
 .hero h1 span { display: block; animation: up 1s var(--ease) both; }
 .hero h1 span + span { animation-delay: .12s; }
 .hero h1 em, .end em, .why h2 em { color: var(--sky); }
-.hero p { margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); color: rgba(255,255,255,.75); animation: up 1s .24s both; }
+/* 메인 · 마무리의 go 강조: 200px + 파란 빛 */
+.hero h1 em, .end em {
+  display: inline-block; font-size: clamp(96px, 15vw, 200px); line-height: .6;
+  text-shadow: 0 0 .18em rgba(31,111,255,.85), 0 0 .5em rgba(31,111,255,.55);
+}
+.hero h1 em x-en, .end em x-en { font-size: 1em; }
+.hero h1 em { animation: go 1s var(--ease) .45s both; }
+@keyframes go { from { opacity: 0; translate: -.3em 0; } }
+.hero p { margin-top: clamp(40px, 4.6vw, 62px); font-size: clamp(16px, 1.6vw, 20px); color: rgba(255,255,255,.75); animation: up 1s .24s both; }
 .hero__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 40px; animation: up 1s .36s both; }
 @keyframes up { from { opacity: 0; transform: translateY(28px); } }
 
@@ -95,11 +132,11 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 72px 24px 24px; text-align: center;
 }
-.name__eyebrow { font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: .02em; }
+.name__eyebrow { font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; color: var(--blue); letter-spacing: .02em; }
 .name__word {
   display: flex; align-items: baseline; justify-content: center;
   margin-top: clamp(12px, 3vh, 32px);
-  font-size: clamp(40px, 13vw, 220px); font-weight: 800; letter-spacing: -0.055em; line-height: 1;
+  font-size: clamp(40px, 13vw, 220px); font-weight: 800; letter-spacing: -0.01em; line-height: 1;
   white-space: nowrap;
 }
 .nw { display: inline-block; will-change: transform, opacity; }
@@ -107,11 +144,11 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
 .nw--b { color: var(--blue); }
 .nw i { display: inline-block; }
 .name__cap {
-  display: flex; justify-content: center; gap: clamp(40px, 12vw, 200px);
-  margin-top: clamp(20px, 4vh, 40px); font-size: clamp(15px, 1.5vw, 19px); color: var(--mute);
+  display: flex; justify-content: center; gap: clamp(24px, 12vw, 200px);
+  margin-top: clamp(20px, 4vh, 40px); font-size: clamp(18px, 2.3vw, 32px); font-weight: 600; color: var(--mute);
 }
 .cap { transition: opacity .4s; }
-.cap b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.cap b { display: block; font-size: clamp(34px, min(4.6vw, 8vh), 64px); line-height: 1.2; color: var(--ink); }
 .cap--b b { color: var(--blue); }
 .name__line {
   margin-top: clamp(24px, 5vh, 56px);
@@ -119,7 +156,7 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
   opacity: 0; translate: 0 24px; transition: opacity .6s, translate .6s var(--ease);
 }
 .name__line b { color: var(--blue); }
-.name.is-done .name__line { opacity: 1; translate: 0 0; }
+.name.is-done .name__line { opacity: 1; translate: 0 -9vh; }
 .name.is-done .name__cap { opacity: 0; }
 
 /* 브랜드 소개 */
@@ -264,7 +301,7 @@ h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 800; }
 .end__bg { position: absolute; inset: 0; background: url(img/closing.jpg) right center / cover no-repeat; }
 .end__copy { position: relative; width: min(1200px, 100% - 48px); margin-inline: auto; }
 .end h2 { font-size: clamp(38px, 6vw, 80px); }
-.end p { margin: 28px 0 40px; font-size: 18px; color: rgba(255,255,255,.75); }
+.end p { margin: clamp(40px, 4.6vw, 62px) 0 40px; font-size: 18px; color: rgba(255,255,255,.75); }
 
 /* 7. 푸터 */
 .foot { background: #000; color: rgba(255,255,255,.55); padding: 56px 0; font-size: 14px; }
