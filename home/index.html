@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브랜딩고 BRANDINGO | 브랜딩부터 마케팅까지, 브랜드의 모든 것을 한 곳에서</title>
+<meta name="description" content="로고, 상세페이지, 홈페이지, 광고 영상부터 SNS 운영과 언론홍보까지. 브랜드의 시작부터 성장까지 브랜딩고가 하나의 팀으로 함께합니다.">
+<meta property="og:title" content="브랜딩고 BRANDINGO — 브랜드를 보는 또다른 시선">
+<meta property="og:description" content="브랜드를 만들고, 보여주고, 알리고, 함께 성장합니다. 원스톱 브랜드 성장 파트너 브랜딩고.">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ LOADER ============ -->
+<div class="loader" aria-hidden="true">
+	<div class="loader__marquee">
+		<div class="loader__track">
+			<span>BRANDINGO</span><i></i><span>BRAND · CREATE · PROMOTE · GROW</span><i></i>
+			<span>BRANDINGO</span><i></i><span>BRAND · CREATE · PROMOTE · GROW</span><i></i>
+		</div>
+	</div>
+	<div class="loader__foot">
+		<span class="loader__count"><b>0</b>%</span>
+		<span class="loader__bar"><span class="loader__fill"></span></span>
+		<span class="loader__copy">브랜드를 보는 또다른 시선</span>
+	</div>
+	<span class="loader__dot"></span>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" aria-hidden="true"><span class="cursor__ball"><em class="cursor__txt"></em></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="gnb" data-theme="light">
+	<a class="gnb__logo" href="#top" data-goto="top" aria-label="브랜딩고 홈">
+		<img class="gnb__logo--dark" src="./assets/img/logo-dark.png" alt="brandingo" width="136" height="28">
+		<img class="gnb__logo--light" src="./assets/img/logo-light.png" alt="" width="136" height="28" aria-hidden="true">
+	</a>
+	<nav class="gnb__nav" aria-label="주요 메뉴">
+		<a href="#about" data-goto="about">About</a>
+		<a href="#service" data-goto="service">Service</a>
+		<a href="#works" data-goto="works">Works</a>
+		<a class="gnb__cta" href="#contact" data-goto="contact">Contact <i>→</i></a>
+	</nav>
+</header>
+
+<!-- ============ QUICK ============ -->
+<aside class="quick" aria-label="빠른 문의">
+	<a class="quick__btn" href="#contact" data-goto="contact">프로젝트 문의 <i>↗</i></a>
+	<a class="quick__btn" href="#contact" data-goto="contact">카카오톡 상담 <i>↗</i></a>
+</aside>
+
+<main id="top">
+
+	<!-- ============ 01 HERO + 02 STATEMENT (one pinned scene) ============ -->
+	<section class="scene" id="about" aria-label="브랜딩고 소개">
+		<div class="scene__pin">
+
+			<div class="hero">
+				<h1 class="sr-only">브랜딩고 — 브랜딩부터 마케팅까지, 브랜드의 모든 것을 한 곳에서</h1>
+
+				<div class="big" role="img" aria-label="b, d, g 를 기하 도형 블록으로 재구성한 브랜딩고 메인 그래픽">
+					<p class="big__label">
+						<span class="mask"><span>YOUR ALL-IN-ONE</span></span>
+						<span class="mask"><span>BRAND PARTNER</span></span>
+					</p>
+					<i class="big__pt" aria-hidden="true"></i>
+
+					<!--
+						b·d·g — 글자 하나 = 블록 하나 = 사진 한 장.
+						한 그리드(높이 600 = 행 164 ×3 + 사이 54 ×2)를 공유하고, 볼은 모두 반지름 191, 속공간은 지름 164(=행 높이).
+						글자마다 장치는 하나씩만: b 는 둥근 속공간, d 는 볼과 기둥 사이의 가는 틈, g 는 떨어진 꼬리 막대.
+					-->
+					<svg class="big__svg" viewBox="0 0 1668 600" aria-hidden="true">
+						<defs>
+							<mask id="mk-b" maskUnits="userSpaceOnUse" x="-60" y="-60" width="640" height="720">
+								<rect class="m-b-stem" x="0" y="0" width="164" height="600" fill="#fff"/>
+								<path class="m-b-bowl" d="M0 218H329A191 191 0 0 1 329 600H0Z" fill="#fff"/>
+								<circle class="m-b-hole" cx="329" cy="409" r="82" fill="#000"/>
+							</mask>
+							<mask id="mk-d" maskUnits="userSpaceOnUse" x="514" y="-60" width="640" height="720">
+								<path class="m-d-bowl" d="M904 218H765A191 191 0 0 0 765 600H904Z" fill="#fff"/>
+								<rect class="m-d-stem" x="930" y="0" width="164" height="600" fill="#fff"/>
+								<circle class="m-d-hole" cx="765" cy="409" r="82" fill="#000"/>
+							</mask>
+							<mask id="mk-g" maskUnits="userSpaceOnUse" x="1088" y="-60" width="640" height="720">
+								<path class="m-g-bowl" d="M1504 0H1339A191 191 0 0 0 1339 382H1504Z" fill="#fff"/>
+								<rect class="m-g-stem" x="1504" y="0" width="164" height="600" fill="#fff"/>
+								<path class="m-g-bar" d="M1668 436H1339A82 82 0 0 0 1339 600H1668Z" fill="#fff"/>
+								<circle class="m-g-hole" cx="1339" cy="191" r="82" fill="#000"/>
+							</mask>
+						</defs>
+						<g class="lt lt-b"><g mask="url(#mk-b)"><rect x="0" y="0" width="520" height="600" fill="#e4e3df"/><image class="lt__img" href="./assets/img/hero-b.webp" x="-80" y="-40" width="680" height="680" preserveAspectRatio="none"/></g></g>
+						<g class="lt lt-d"><g mask="url(#mk-d)"><rect x="574" y="0" width="520" height="600" fill="#0b0b0d"/><image class="lt__img" href="./assets/img/hero-d.webp" x="554" y="-20" width="560" height="640" preserveAspectRatio="none"/></g></g>
+						<g class="lt lt-g"><g mask="url(#mk-g)"><rect x="1148" y="0" width="520" height="600" fill="#dcdcd9"/><image class="lt__img" href="./assets/img/hero-g.webp" x="998" y="-40" width="680" height="680" preserveAspectRatio="none"/></g></g>
+					</svg>
+					<!-- 마침표: g 뒤 세 번째 행에 놓이는 브랜드의 점 (실제 점은 .sig 가 이 자리로 온다) -->
+					<span class="t-idot" aria-hidden="true"></span>
+
+					<p class="big__tag">
+						<span class="big__tag-line"></span>
+						<span class="mask"><span>브랜드를 보는 또다른 시선.</span></span>
+					</p>
+				</div>
+
+				<div class="hero__foot">
+					<span>© 2026 BRANDINGO</span>
+					<span class="hero__foot-mid">BRAND · CREATE · PROMOTE · GROW</span>
+					<span class="hero__scroll">SCROLL DOWN <i></i></span>
+				</div>
+			</div>
+
+			<div class="curtain" aria-hidden="true"></div>
+
+			<div class="statement">
+				<p class="statement__eyebrow"><span>WHAT WE DO</span></p>
+				<h2 class="statement__title">
+					<span class="st-line"><span class="st-text" data-split>처음부터 끝까지,</span></span>
+					<span class="st-line"><span class="st-text" data-split>브랜드를 완성하다</span><i class="sd st-anchor" aria-hidden="true"></i></span>
+				</h2>
+				<p class="statement__sub">
+					<span class="mask"><span>만들고, 보여주고, 알리고, 함께 성장하기까지.</span></span>
+					<span class="mask"><span>브랜드에 필요한 모든 과정을 <b>하나의 팀</b>이 끝까지 책임집니다.</span></span>
+				</p>
+				<ol class="steps">
+					<li class="step"><em>01</em><strong>BRAND<i class="sd"></i></strong><span>브랜드를 만들고</span></li>
+					<li class="step"><em>02</em><strong>CREATE<i class="sd"></i></strong><span>브랜드를 보여주고</span></li>
+					<li class="step"><em>03</em><strong>PROMOTE<i class="sd"></i></strong><span>브랜드를 알리고</span></li>
+					<li class="step"><em>04</em><strong>GROW<i class="sd"></i></strong><span>함께 성장합니다</span></li>
+				</ol>
+			</div>
+
+			<span class="sig" aria-hidden="true"><span class="sig__in"><span class="sig__core"></span></span></span>
+		</div>
+	</section>
+
+	<!-- ============ 03 WORKS ============ -->
+	<section class="works" id="works" aria-label="대표 작업물">
+		<div class="works__head wrap">
+			<h2 class="works__title">
+				<span class="t-outline mask"><span>VISION</span></span>
+				<span class="t-solid mask"><span>&amp; RESULT</span></span>
+				<i class="works__stroke" aria-hidden="true"></i>
+			</h2>
+			<p class="works__desc">
+				브랜드를 보는 또다른 시선이<br>
+				<mark>눈에 보이는 결과물</mark>이 됩니다.
+			</p>
+		</div>
+
+		<div class="feature wrap">
+			<a class="card feature__item" href="#works" data-cat="branding image" data-cursor="VIEW">
+				<figure class="card__media">
+					<img class="card__a" src="./assets/img/w-hikari-1.webp" alt="HIKARI 말차 틴 케이스 제품 이미지" loading="lazy">
+					<img class="card__b" src="./assets/img/w-hikari-2.webp" alt="" loading="lazy">
+				</figure>
+				<img class="feature__logo" src="./assets/img/logo-light.png" alt="" aria-hidden="true">
+				<span class="feature__top">Concept <i></i> 01</span>
+				<span class="feature__poem">A quiet light<br>in every cup.</span>
+				<span class="card__meta"><strong>HIKARI</strong><em>F&amp;B · Branding / Image</em></span>
+			</a>
+			<a class="card feature__item" href="#works" data-cat="image detail" data-cursor="VIEW">
+				<figure class="card__media">
+					<img class="card__a" src="./assets/img/w-lumiora-1.webp" alt="LUMIORA 세럼 제품 이미지" loading="lazy">
+					<img class="card__b" src="./assets/img/w-lumiora-2.webp" alt="" loading="lazy">
+				</figure>
+				<img class="feature__logo" src="./assets/img/logo-light.png" alt="" aria-hidden="true">
+				<span class="feature__top">Concept <i></i> 02</span>
+				<span class="feature__poem">Skin that<br>holds the light.</span>
+				<span class="card__meta"><strong>LUMIORA</strong><em>Beauty · Image / Detail</em></span>
+			</a>
+			<a class="card feature__item" href="#works" data-cat="image sns" data-cursor="VIEW">
+				<figure class="card__media">
+					<img class="card__a" src="./assets/img/w-velara-1.webp" alt="VELARA 바디케어 제품 이미지" loading="lazy">
+					<img class="card__b" src="./assets/img/w-velara-2.webp" alt="" loading="lazy">
+				</figure>
+				<img class="feature__logo" src="./assets/img/logo-light.png" alt="" aria-hidden="true">
+				<span class="feature__top">Concept <i></i> 03</span>
+				<span class="feature__poem">Slow ritual,<br>green calm.</span>
+				<span class="card__meta"><strong>VELARA</strong><em>Beauty · Image / SNS</em></span>
+			</a>
+		</div>
+
+		<div class="works__more wrap">
+			<p class="works__note">* 모든 샘플 브랜드는 Concept Project이며 실제 수주 프로젝트와 구분됩니다.</p>
+			<a class="pill" href="#works" data-cursor="ALL">전체 작업물 보기 <i>→</i></a>
+		</div>
+	</section>
+
+	<!-- ============ 04 VALUES / WHAT WE MAKE ============ -->
+	<section class="values" id="service" aria-label="브랜딩고의 가치와 서비스">
+		<div class="values__beams" aria-hidden="true"></div>
+		<div class="values__glow" aria-hidden="true"></div>
+		<img class="float float--1" src="./assets/img/f-megaphone.webp" alt="" aria-hidden="true">
+		<img class="float float--2" src="./assets/img/f-cursor.webp" alt="" aria-hidden="true">
+
+		<div class="values__hero">
+			<span class="values__line" aria-hidden="true"></span>
+			<h2 class="values__title" aria-label="Make your brand bigger.">
+				<span class="vl"><span>MAKE Y<img class="glyph glyph--o" src="./assets/img/g-o.webp" alt="">UR</span></span>
+				<span class="vl"><span>BR<img class="glyph glyph--a" src="./assets/img/g-a.webp" alt="">ND</span></span>
+				<span class="vl"><span>B<img class="glyph glyph--i" src="./assets/img/g-i.webp" alt="">GGER<b class="vdot">.</b></span></span>
+			</h2>
+			<p class="values__desc">
+				기획부터 제작, 마케팅, 홍보까지. 흩어져 있던 브랜드의 일을<br>
+				<b>하나의 팀</b>이 <b>하나의 방향</b>으로 더 크게 키워갑니다.
+			</p>
+		</div>
+
+		<ul class="pillars wrap">
+			<li class="pillar"><em>01</em><strong>ONE TEAM</strong><b>하나의 팀</b><p>기획부터 제작, 마케팅, 홍보까지<br>하나의 커뮤니케이션 창구.</p></li>
+			<li class="pillar"><em>02</em><strong>ONE IDENTITY</strong><b>일관된 브랜드 방향</b><p>모든 결과물이 하나의 브랜드로<br>느껴지도록 설계합니다.</p></li>
+			<li class="pillar"><em>03</em><strong>SMART CREATIVE</strong><b>효율적인 제작 방식</b><p>AI 기술과 전문 디자이너의<br>역량을 결합한 제작.</p></li>
+			<li class="pillar"><em>04</em><strong>FLEXIBLE SOLUTION</strong><b>맞춤형 서비스</b><p>필요한 서비스 하나부터<br>통합 프로젝트까지 선택.</p></li>
+		</ul>
+
+		<div class="services wrap">
+			<div class="services__head">
+				<p class="eyebrow">WHAT WE MAKE</p>
+				<h3>브랜드에 필요한 모든 것을<br>잘 만듭니다.</h3>
+			</div>
+			<ul class="svc">
+				<li class="svc__row">
+					<span class="svc__no">01</span><span class="svc__en">BRAND DESIGN</span><span class="svc__ko">브랜드 디자인</span><span class="svc__items">로고 · BI/CI · 브랜드 가이드</span><i class="svc__arrow">↗</i>
+				</li>
+				<li class="svc__row">
+					<span class="svc__no">02</span><span class="svc__en">CREATIVE CONTENTS</span><span class="svc__ko">콘텐츠 제작</span><span class="svc__items">제품 이미지 · 상세페이지 · 숏폼 · 광고 영상</span><i class="svc__arrow">↗</i>
+				</li>
+				<li class="svc__row">
+					<span class="svc__no">03</span><span class="svc__en">WEB EXPERIENCE</span><span class="svc__ko">웹사이트 제작</span><span class="svc__items">홈페이지 · 랜딩페이지</span><i class="svc__arrow">↗</i>
+				</li>
+				<li class="svc__row">
+					<span class="svc__no">04</span><span class="svc__en">MARKETING &amp; PR</span><span class="svc__ko">마케팅 · 홍보</span><span class="svc__items">SNS 운영 · 마케팅 · 언론홍보 · 브랜드 어워즈</span><i class="svc__arrow">↗</i>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ============ 05 CONTACT ============ -->
+	<section class="contact" id="contact" aria-label="프로젝트 문의">
+		<div class="contact__pin">
+			<div class="contact__circle" aria-hidden="true"></div>
+			<p class="contact__hint" aria-hidden="true"><span>NEXT</span>LET'S MAKE IT BIG</p>
+			<div class="contact__inner">
+				<div class="marquee" aria-hidden="true">
+					<div class="marquee__track">
+						<span>LET'S MAKE IT BIG</span><i></i><span>LET'S MAKE IT BIG</span><i></i>
+						<span>LET'S MAKE IT BIG</span><i></i><span>LET'S MAKE IT BIG</span><i></i>
+					</div>
+				</div>
+				<div class="contact__body wrap">
+					<div class="contact__copy">
+						<p class="eyebrow">CONTACT</p>
+						<h2>
+							<span class="mask"><span>당신의 브랜드,</span></span>
+							<span class="mask"><span>다음을 함께 만들어갑니다.</span></span>
+						</h2>
+						<p class="contact__desc">새로운 브랜드의 시작부터 기존 브랜드의 변화까지.<br>지금 필요한 이야기를 브랜딩고에 들려주세요.</p>
+					</div>
+					<div class="contact__cta">
+						<a class="cta-ball" href="#contact" data-magnetic data-cursor="GO">
+							<span class="cta-ball__in">프로젝트<br>문의하기<i>→</i></span>
+						</a>
+						<ul class="contact__links">
+							<li><a href="#contact">카카오톡 상담 <i>↗</i></a></li>
+							<li><a href="#contact">hello@brandingo.co.kr <i>↗</i></a></li>
+							<li><a href="#contact">회사소개서 다운로드 <i>↓</i></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+	<div class="foot__top wrap">
+		<img class="foot__logo" src="./assets/img/logo-light.png" alt="brandingo" width="136" height="28">
+		<nav class="foot__nav" aria-label="푸터 메뉴">
+			<a href="#about" data-goto="about">About</a>
+			<a href="#service" data-goto="service">Service</a>
+			<a href="#works" data-goto="works">Works</a>
+			<a href="#contact" data-goto="contact">Contact</a>
+		</nav>
+		<button class="foot__top-btn" type="button" data-goto="top" aria-label="맨 위로">TOP <i>↑</i></button>
+	</div>
+	<div class="foot__info wrap">
+		<p>(주)브랜딩고 · 대표 OOO · 사업자등록번호 000-00-00000<br>주소 OO시 OO구 OO로 00 · T. 000-0000-0000 · E. hello@brandingo.co.kr</p>
+		<p><a href="#top">개인정보처리방침</a> · <a href="#top">사이트맵</a> · <a href="#top">Instagram</a> · <a href="#top">Blog</a></p>
+	</div>
+	<p class="foot__copy wrap">© 2026 BRANDINGO. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
