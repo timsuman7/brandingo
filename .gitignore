@@ -1,6 +1,3 @@
 _v1/
 __pycache__/
 *.pyc
-tools/to_figma/out/
-tools/to_figma/out5/
-tools/to_figma/*.jpg

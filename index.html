@@ -1,693 +1,205 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>브랜딩고 | 브랜딩부터 마케팅까지</title>
-<meta name="description" content="정체성을 만들고, 보여주고, 알리고, 증명하는 일까지. 브랜딩고가 한 팀에서 합니다.">
-<!-- 구성·모션은 plan-et.co.kr 레이아웃을 기준으로 맞춘 시안입니다 -->
-<link rel="stylesheet" href="./css/common.css">
-<link rel="stylesheet" href="./css/main.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
-<link rel="stylesheet" href="./css/default.css">
-<link rel="stylesheet" href="./css/brandingo.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브랜딩고 | 흩어진 브랜드를 하나로</title>
+<meta name="description" content="브랜드 아이덴티티, 크리에이티브, 언론홍보, 브랜드 어워즈까지. 브랜드가 만들어지고 알려지기까지 한 팀이 맡는 브랜드 파트너, 브랜딩고.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="page-main">
+<body>
 
+<header class="gnb" id="gnb">
+  <a class="gnb__logo" href="#top" aria-label="브랜딩고 처음으로">
+    <img class="w" src="img/logo_w.png" alt="brandingo">
+    <img class="b" src="img/logo_b.png" alt="">
+  </a>
+  <nav class="gnb__menu" aria-label="주요 메뉴">
+    <a href="#about">브랜드</a>
+    <a href="#service">서비스</a>
+    <a href="#why">차별성</a>
+    <a href="#work">작업물</a>
+  </nav>
+  <a class="btn btn--sm js-contact" href="#contact">프로젝트 문의</a>
+</header>
 
-	<header id="header" class="header">
-		<div class="inner__cen1840 header__inner">
-			<a href="#main__hero__section" class="logo__wr">
-				<img class="logo__img logo__img--dark" src="./asset/img/logo.png" alt="brandingo" width="136" height="28">
-				<img class="logo__img logo__img--light" src="./asset/img/logo_b.png" alt="" width="136" height="28" aria-hidden="true">
-			</a>
-			<div class="header__actions">
-				<a href="#main__final__section" class="header__cta" data-cursor-ring="transparent">프로젝트 문의</a>
-			</div>
-		</div>
-	</header>
-	<div class="">
-		<main class="">
-			<section class="main__contents__wr main__hero__section" id="main__hero__section">
-				<div class="main__hero__bg" aria-hidden="true"></div>
+<main id="top">
 
-				<div class="main__hero__stage">
-					<div class="main__hero__copy__wr">
-						<h1 class="main__hero__title">
-							<span class="main__hero__title__line">브랜드,</span>
-							<span class="main__hero__title__line">알려지고 있나요?</span>
-						</h1>
+  <!-- 1. 메인 -->
+  <section class="hero" data-theme="dark">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__copy">
+      <h1><span>흩어진 브랜드를</span><span>하나로, <em>go.</em></span></h1>
+      <p>브랜드를 만드는 일부터 알리는 일까지, 브랜딩고 한 팀이 끝까지 맡습니다.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light js-contact" href="#contact">프로젝트 문의</a>
+        <a class="btn btn--ghost" href="#work">작업물 보기</a>
+      </div>
+    </div>
+  </section>
 
-						<div class="main__hero__desc">
-							<p class="main__hero__desc__line"><strong>만들기만 해서는 알려지지 않습니다</strong></p>
-							<p class="main__hero__desc__line">고객은 이름을 듣고, 찾아보고, 믿을 수 있을 때 선택합니다.</p>
-							<p class="main__hero__desc__line">브랜딩부터 언론홍보·어워즈까지<br class="mo-only-br"> 한 번에 맡길 팀이 필요합니다.</p>
-						</div>
-					</div>
+  <!-- 2. 한줄소개 / 브랜드 소개 : branding + go = brandingo -->
+  <section class="name" id="about" data-theme="light">
+    <div class="name__stick">
+      <p class="name__eyebrow">브랜딩고라는 이름</p>
+      <div class="name__word" id="nameWord" aria-label="branding 더하기 go는 brandingo">
+        <span class="nw nw--a" aria-hidden="true">brandin<i class="g1">g</i></span>
+        <span class="nw nw--plus" aria-hidden="true">+</span>
+        <span class="nw nw--b" aria-hidden="true"><i class="g2">g</i>o</span>
+      </div>
+      <div class="name__cap" aria-hidden="true">
+        <p class="cap cap--a"><b>branding</b>브랜드를 만들고</p>
+        <p class="cap cap--b"><b>go</b>세상에 내보냅니다</p>
+      </div>
+      <p class="name__line">만들고 끝나는 브랜드가 아니라,<br><b>고객에게 닿을 때까지</b> 함께 가는 브랜드 파트너.</p>
+    </div>
+  </section>
 
-					<div class="main__hero__mockup__wr">
-						<img class="main__hero__mockup" src="./asset/img/hero_mockup.png" alt="브랜딩고 쇼릴 미리보기">
-					</div>
+  <section class="intro" data-theme="light">
+    <div class="wrap intro__grid">
+      <h2 class="rise">브랜딩고는 브랜드의 첫 모습부터 알려지는 순간까지, <b>하나의 톤</b>으로 만듭니다.</h2>
+      <div class="intro__text rise">
+        <p>고객은 이름을 듣고, 찾아보고, 믿을 수 있을 때 선택합니다. 처음 본 로고와 이미지, 찾아본 상세페이지와 영상, 마지막에 본 기사와 수상 이력까지 모두 같은 브랜드로 보여야 기억됩니다.</p>
+        <p>그래서 브랜딩고는 만드는 일과 알리는 일을 한 팀에서, 같은 기준으로 합니다.</p>
+      </div>
+    </div>
+  </section>
 
-					<div class="main__hero__fade" aria-hidden="true"></div>
+  <!-- 3. 서비스 : 네 가지 영역 -->
+  <section class="service" id="service" data-theme="dark">
+    <div class="wrap">
+      <header class="head head--center">
+        <h2>브랜드가 만들어지고<br>알려지기까지, 네 가지 영역</h2>
+        <p>필요한 영역만 골라 맡겨도, 네 가지를 함께 맡겨도 같은 기준으로 작업합니다.</p>
+      </header>
 
-					<div class="main__hero__cta__wr">
-						<a href="#main__final__section" class="main__hero__cta" data-cursor-fill="#000" data-cursor-text="#fff" data-cursor-ring="#fff">프로젝트 문의</a>
-					</div>
-				</div>
-			</section>
+      <div class="areas">
+        <a class="area rise" href="#work" data-go="identity">
+          <span class="area__en">BRAND IDENTITY</span>
+          <h3>브랜드를 정의합니다</h3>
+          <p>모든 표현의 기준이 되는<br>이름과 얼굴을 만듭니다.</p>
+          <img class="area__obj" src="img/area_identity.png" alt="" loading="lazy">
+          <ul><li>네이밍</li><li>BI · CI</li><li>슬로건</li><li>컬러 · 서체</li><li>브랜드 가이드</li></ul>
+          <span class="area__more">레퍼런스 보기 <i>→</i></span>
+        </a>
+        <a class="area area--blue rise" href="#work" data-go="creative">
+          <span class="area__en">BRAND CREATIVE</span>
+          <h3>브랜드를 보여줍니다</h3>
+          <p>정해진 정체성을 이미지, 영상,<br>웹으로 하나의 톤에 담습니다.</p>
+          <img class="area__obj" src="img/area_creative.png" alt="" loading="lazy">
+          <ul><li>AI 제품 이미지</li><li>상세페이지</li><li>랜딩 페이지</li><li>AI 광고 영상</li><li>숏폼</li></ul>
+          <span class="area__more">레퍼런스 보기 <i>→</i></span>
+        </a>
+        <a class="area rise" href="#work" data-go="pr">
+          <span class="area__en">PR &amp; MEDIA</span>
+          <h3>브랜드를 알립니다</h3>
+          <p>기사와 방송으로 브랜드를<br>세상에 처음 소개합니다.</p>
+          <img class="area__obj" src="img/area_pr.png" alt="" loading="lazy">
+          <ul><li>보도자료</li><li>기사 송출</li><li>방송 노출</li><li>인터뷰</li></ul>
+          <span class="area__more">레퍼런스 보기 <i>→</i></span>
+        </a>
+        <a class="area area--blue rise" href="#work" data-go="awards">
+          <span class="area__en">BRAND AWARDS</span>
+          <h3>브랜드를 증명합니다</h3>
+          <p>수상과 인증으로<br>선택받을 근거를 만듭니다.</p>
+          <img class="area__obj" src="img/area_awards.png" alt="" loading="lazy">
+          <ul><li>브랜드 어워즈</li><li>인증</li><li>수상 배지</li><li>수상 홍보물</li></ul>
+          <span class="area__more">레퍼런스 보기 <i>→</i></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-			<section class="main__contents__wr main__trust__section" id="main__trust__section" data-header="black">
-				<div class="inner__cen1840 main__trust__inner">
-					<div class="main__trust__title__wr">
-						<h2 class="main__trust__title">
-							<span class="main__trust__title__line">고객은 이렇게</span>
-							<span class="main__trust__title__line">
-								<span class="main__trust__accent">
-									<span class="main__trust__accent__base">브랜드를 선택</span>
-									<span class="main__trust__accent__reveal" aria-hidden="true">
-										<span class="main__trust__accent__reveal-txt">브랜드를 선택</span>
-									</span>
-								</span>
-								합니다.
-							</span>
-						</h2>
-					</div>
+  <!-- 4. 왜 브랜딩고 : 다섯 번의 설명 → 한 번 -->
+  <section class="why" id="why" data-theme="light">
+    <div class="why__stick">
+      <div class="why__heads">
+        <h2 class="why__h why__h--a">브랜드 하나 만드는데,<br><em>같은 설명</em>을 다섯 번 하고 있나요?</h2>
+        <h2 class="why__h why__h--b" aria-hidden="true">브랜딩고에서는<br><em>한 번</em>이면 충분합니다.</h2>
+      </div>
 
-					<div class="main__trust__steps">
-						<div class="main__trust__rail" aria-hidden="true">
-							<div class="main__trust__rail__track"></div>
-							<div class="main__trust__rail__fill"></div>
-						</div>
+      <div class="chat" id="chat">
+        <article class="msg" style="--c:#f4b740"><header><i>디</i><b>디자인 업체</b><small>로고 · 패키지</small></header><p>브랜드 소개 자료부터 먼저 보내주세요.</p><footer>견적서 따로 · 일정 따로</footer></article>
+        <article class="msg" style="--c:#2fbf8f"><header><i>스</i><b>촬영 스튜디오</b><small>제품 사진</small></header><p>원하시는 톤이 어떤 느낌일까요?</p><footer>견적서 따로 · 일정 따로</footer></article>
+        <article class="msg" style="--c:#ff5c8a"><header><i>웹</i><b>웹 에이전시</b><small>상세 · 랜딩</small></header><p>로고 원본 파일 있으세요?</p><footer>견적서 따로 · 일정 따로</footer></article>
+        <article class="msg" style="--c:#8b6cff"><header><i>영</i><b>영상 제작사</b><small>광고 영상</small></header><p>브랜드 컬러 가이드가 있을까요?</p><footer>견적서 따로 · 일정 따로</footer></article>
+        <article class="msg" style="--c:#ff8a3d"><header><i>홍</i><b>홍보 대행사</b><small>기사 · 어워즈</small></header><p>회사 소개부터 다시 부탁드려요.</p><footer>견적서 따로 · 일정 따로</footer></article>
 
-						<div class="main__trust__list">
-							<article class="main__trust__item" data-step="1">
-								<div class="main__trust__marker">
-									<span class="main__trust__marker__ripple" aria-hidden="true"></span>
-									<span class="main__trust__marker__core">
-										<svg class="main__trust__marker__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-									</span>
-								</div>
-								<div class="main__trust__card">
-									<div class="main__trust__card__title">먼저, 알게 됩니다</div>
-									<div class="main__trust__card__desc">기사와 방송, 광고에서 처음 브랜드 이름을 접합니다.</div>
-								</div>
-							</article>
+        <article class="one" aria-hidden="true">
+          <header><img src="img/logo_w.png" alt=""><small>브랜딩 · 크리에이티브 · PR · 어워즈</small></header>
+          <p>한 번 말씀해 주시면,<br>나머지는 저희가 끝까지 챙깁니다.</p>
+          <ul><li><b>1</b>팀</li><li><b>1</b>장의 견적서</li><li><b>1</b>개의 일정표</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-							<article class="main__trust__item" data-step="2">
-								<div class="main__trust__marker">
-									<span class="main__trust__marker__ripple" aria-hidden="true"></span>
-									<span class="main__trust__marker__core">
-										<svg class="main__trust__marker__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-									</span>
-								</div>
-								<div class="main__trust__card">
-									<div class="main__trust__card__title">그 다음 찾아봅니다</div>
-									<div class="main__trust__card__desc">홈페이지와 상세페이지, 영상으로 어떤 브랜드인지 확인합니다.</div>
-								</div>
-							</article>
+  <section class="craft-wrap" data-theme="light">
+    <div class="wrap">
+      <div class="craft rise">
+        <div>
+          <h3>AI로 빠르게,<br>사람이 끝까지.</h3>
+          <p>AI로 초안과 제작 속도를 높이고, 최종 결과물은 디자이너가 직접 다듬고 검수합니다. 빠르지만 가볍지 않은 이유입니다.</p>
+        </div>
+        <ol class="flow">
+          <li><span>1</span>상담 한 번으로 방향 정리</li>
+          <li><span>2</span>AI로 여러 안을 빠르게</li>
+          <li><span>3</span>디자이너가 톤 · 컬러 · 서체 검수</li>
+          <li class="on"><span>✓</span>하나의 톤으로 납품</li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-							<article class="main__trust__item" data-step="3">
-								<div class="main__trust__marker">
-									<span class="main__trust__marker__ripple" aria-hidden="true"></span>
-									<span class="main__trust__marker__core">
-										<svg class="main__trust__marker__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-									</span>
-								</div>
-								<div class="main__trust__card">
-									<div class="main__trust__card__title">마지막으로 믿고 선택합니다</div>
-									<div class="main__trust__card__desc">수상 이력과 일관된 이미지가 선택의 근거가 됩니다.</div>
-								</div>
-							</article>
-						</div>
-					</div>
-				</div>
-			</section>
+  <!-- 5. 작업물 -->
+  <section class="work" id="work" data-theme="light">
+    <div class="wrap">
+      <header class="head head--center">
+        <h2>브랜딩고의 작업물</h2>
+        <p>브랜딩고의 작업 방향을 보여주는 컨셉 시안입니다. 실제 레퍼런스는 상담 시 보여드립니다.</p>
+      </header>
+      <div class="filters" role="tablist" aria-label="작업물 분류" id="filters">
+        <button type="button" role="tab" data-cat="all" aria-selected="true">ALL</button>
+        <button type="button" role="tab" data-cat="identity" aria-selected="false">BRAND IDENTITY</button>
+        <button type="button" role="tab" data-cat="creative" aria-selected="false">BRAND CREATIVE</button>
+        <button type="button" role="tab" data-cat="pr" aria-selected="false">PR &amp; MEDIA</button>
+        <button type="button" role="tab" data-cat="awards" aria-selected="false">BRAND AWARDS</button>
+      </div>
+      <ul class="refs" id="refs"></ul>
+      <div class="refs__more"><button type="button" class="btn" id="refsMore">작업물 더 보기</button></div>
+    </div>
+  </section>
 
-			<section class="main__contents__wr main__sns__section" id="main__sns__section" data-header="black">
-				<div class="inner__cen1840 main__sns__inner">
-					<div class="main__sns__copy">
-						<h2 class="main__sns__title">
-							<span class="main__sns__title__line">업체는</span>
-							<span class="main__sns__title__line">따로 만들고,</span>
-							<span class="main__sns__title__line main__sns__title__line--accent">브랜딩고는</span>
-							<span class="main__sns__title__line main__sns__title__line--accent">한 번에 합니다.</span>
-						</h2>
-						<p class="main__sns__desc">
-							<span class="main__sns__desc__line">디자인·영상·홍보 업체에</span>
-							<span class="main__sns__desc__line"><strong>흩어진 일을 한 팀에서 끝까지 맡습니다.</strong></span>
-						</p>
-					</div>
+  <!-- 6. 마무리 -->
+  <section class="end" id="contact" data-theme="dark">
+    <div class="end__bg"></div>
+    <div class="end__copy">
+      <h2>당신의 브랜드,<br>이제 <em>go</em> 할 차례.</h2>
+      <p>이름만 있어도, 아직 아무것도 없어도 괜찮습니다.<br>상담에서 필요한 것부터 함께 정합니다.</p>
+      <a class="btn btn--light btn--lg js-contact" href="#contact">프로젝트 문의하기</a>
+    </div>
+  </section>
+</main>
 
-					<div class="main__sns__panel">
-						<div class="main__sns__glow" aria-hidden="true"></div>
-						<div class="main__sns__list">
-							<article class="main__sns__card">
-								<div class="main__sns__card__head">
-									<p class="main__sns__card__en">Design</p>
-									<p class="main__sns__card__name">디자인 업체</p>
-									<img class="main__sns__card__icon" src="./asset/img/sns_01.png" alt="" width="67" height="88">
-								</div>
-								<p class="main__sns__card__desc">로고는 만들어 주지만<br><strong>이후 콘텐츠와 톤은 직접 챙겨야 합니다.</strong></p>
-							</article>
+<!-- 7. 푸터 -->
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot__in">
+    <div>
+      <img src="img/logo_w.png" alt="brandingo">
+      <p>브랜딩부터 마케팅까지 맡는 브랜드 파트너</p>
+    </div>
+    <nav aria-label="하단 메뉴">
+      <a href="#about">브랜드</a>
+      <a href="#service">서비스</a>
+      <a href="#why">차별성</a>
+      <a href="#work">작업물</a>
+    </nav>
+    <small>© 2026 BRANDINGO. All rights reserved.</small>
+  </div>
+</footer>
 
-							<article class="main__sns__card">
-								<div class="main__sns__card__head">
-									<p class="main__sns__card__en">Production</p>
-									<p class="main__sns__card__name">영상·웹 제작사</p>
-									<img class="main__sns__card__icon" src="./asset/img/sns_02.png" alt="" width="67" height="88">
-								</div>
-								<p class="main__sns__card__desc">결과물은 좋지만<br><strong>브랜드와 다른 톤으로 나오기 쉽습니다.</strong></p>
-							</article>
-
-							<article class="main__sns__card">
-								<div class="main__sns__card__head">
-									<p class="main__sns__card__en">PR Agency</p>
-									<p class="main__sns__card__name">홍보·어워즈 대행사</p>
-									<img class="main__sns__card__icon" src="./asset/img/sns_03.png" alt="" width="67" height="88">
-								</div>
-								<p class="main__sns__card__desc">노출은 늘지만<br><strong>브랜드를 처음부터 다시 설명해야 합니다.</strong></p>
-							</article>
-						</div>
-
-						<article class="main__sns__web">
-							<div class="main__sns__web__copy">
-								<p class="main__sns__web__title">브랜딩고</p>
-								<p class="main__sns__web__desc">브랜딩부터 콘텐츠, 언론홍보, 어워즈까지<br>한 팀이 끝까지 맡습니다.</p>
-							</div>
-							<p class="main__sns__web__mark">ONE</p>
-							<div class="main__sns__web__astro-wr">
-								<img class="main__sns__web__astro" src="./asset/img/web_visual.png" alt="">
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__pain__section" id="main__pain__section" data-header="black">
-				<div class="main__pain__inner">
-					<div class="main__pain__copy">
-						<h2 class="main__pain__title">
-							<span>필요한 건 알지만,</span>
-							<span>맡기기는 <strong>어려웠습니다.</strong></span>
-						</h2>
-						<p class="main__pain__desc">흩어진 브랜딩·마케팅 고민, 브랜딩고가 줄여드립니다.</p>
-					</div>
-
-					<div class="main__pain__stage">
-						<div class="main__pain__item">
-							<p>업체마다 결과물 톤이 달라요.</p>
-							<img src="./asset/img/pain_1.png" alt="" width="88" height="88">
-						</div>
-						<div class="main__pain__item">
-							<p>같은 설명을 업체마다 반복해요.</p>
-							<img src="./asset/img/pain_2.png" alt="" width="88" height="88">
-						</div>
-						<div class="main__pain__item">
-							<p>비용과 일정이 따로 놀아요.</p>
-							<img src="./asset/img/pain_3.png" alt="" width="88" height="88">
-						</div>
-						<div class="main__pain__item">
-							<p>알리는 일까지 맡길 곳이 없어요.</p>
-							<img src="./asset/img/pain_4.png" alt="" width="88" height="88">
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__solution__section" id="main__solution__section" data-header="black">
-				<div class="main__solution__inner">
-					
-
-					<p class="main__solution__eyebrow">브랜딩고가 만드는 것</p>
-
-					<h2 class="main__solution__title">
-						<span><strong data-text="맡기기만 하세요">맡기기만 하세요</strong></span>
-						<span>나머지는 브랜딩고가.</span>
-					</h2>
-
-					<div class="main__solution__accent" aria-hidden="true"></div>
-
-					<p class="main__solution__desc">
-						<span>로고부터 상세페이지, 광고 영상, 보도자료, 어워즈까지.</span>
-						<span>목표와 자료만 주시면 브랜딩고 한 팀이 끝까지 만들어 드립니다.</span>
-					</p>
-
-					<a class="main__solution__button" data-cursor-fill="#fff" data-cursor-text="#2b5fff" data-cursor-ring="#2b5fff" href="#main__works__section">레퍼런스 보기</a>
-
-					<div class="main__solution__visuals" aria-hidden="true">
-						<div class="main__solution__visual main__solution__visual--building">
-							<img src="./asset/img/solution_content_05.png" alt="">
-						</div>
-						<div class="main__solution__visual main__solution__visual--main">
-							<img src="./asset/img/solution_content_02.png" alt="">
-						</div>
-						<div class="main__solution__visual main__solution__visual--setting">
-							<img src="./asset/img/solution_content_04.png" alt="">
-						</div>
-						<div class="main__solution__visual main__solution__visual--event">
-							<img src="./asset/img/solution_content_03.png" alt="">
-						</div>
-						<div class="main__solution__visual main__solution__visual--astro">
-							<img src="./asset/img/solution_content_01.png" alt="">
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__compare__section" id="main__compare__section">
-				<div class="main__compare__bg" aria-hidden="true"></div>
-
-				<div class="main__compare__intro">
-					<h2 class="main__compare__intro-title">
-						<span>브랜딩고는</span>
-						<span>AI 크리에이티브와<br class="mo-only-br"> 언론홍보를<br class="mo-only-br"> <span class="nowrap">함께 다루는,</span></span>
-						<span>
-							<span class="main__compare__highlight">
-								<span class="main__compare__highlight-bg" aria-hidden="true"></span>
-								<span class="main__compare__highlight-text"><span class="main__compare__highlight-line">브랜딩부터 마케팅까지 맡는 </span><br class="mo-only-br"><span class="main__compare__highlight-line">브랜드 파트너</span></span></span>입니다.
-						</span> 
-					</h2>
-				</div>
-
-				<div class="main__compare__result">
-					<h2 class="main__compare__result-title">
-						<span>브랜딩고가 맡는</span>
-						<span>네 가지 영역입니다.</span>
-					</h2>
-
-					<div class="main__compare__cards main__compare__cards--four">
-							<a class="main__compare__card main__compare__card--custom" href="#main__works__section" data-works-filter="identity" aria-label="BRAND IDENTITY 레퍼런스 보기">
-								<img class="main__compare__card-art main__compare__card-art--custom" src="./asset/img/compare_identity.png" alt="" aria-hidden="true">
-								<h3>BRAND IDENTITY</h3>
-								<p class="main__compare__card-desc">브랜드를 정의합니다.<br>모든 표현의 기준이 되는 이름과 얼굴</p>
-								<ul class="main__compare__tags main__compare__tags--custom">
-									<li>네이밍</li>
-									<li>BI · CI 디자인</li>
-									<li>슬로건</li>
-									<li>컬러 · 서체 체계</li>
-									<li>브랜드 가이드</li>
-								</ul>
-								<span class="main__compare__hover">
-									<span class="main__compare__hover-flair"></span>
-									<span class="main__compare__hover-text">레퍼런스 보기</span>
-									<img class="main__compare__hover-arrow" src="./asset/img/arrow_dark.svg" alt="">
-								</span>
-							</a>
-							<a class="main__compare__card main__compare__card--template" href="#main__works__section" data-works-filter="creative" aria-label="BRAND CREATIVE 레퍼런스 보기">
-								<img class="main__compare__card-art main__compare__card-art--template" src="./asset/img/compare_creative.png" alt="" aria-hidden="true">
-								<h3>BRAND CREATIVE</h3>
-								<p class="main__compare__card-desc">브랜드를 보여줍니다.<br>AI로 빠르게, 하나의 톤으로</p>
-								<ul class="main__compare__tags main__compare__tags--template">
-									<li>AI 제품 이미지</li>
-									<li>상세페이지</li>
-									<li>SNS 콘텐츠</li>
-									<li>AI 광고 영상</li>
-									<li>숏폼</li>
-									<li>웹 · 랜딩</li>
-								</ul>
-								<span class="main__compare__hover main__compare__hover--template">
-									<span class="main__compare__hover-flair"></span>
-									<span class="main__compare__hover-text">레퍼런스 보기</span>
-									<img class="main__compare__hover-arrow" src="./asset/img/arrow_blue.svg" alt="">
-								</span>
-							</a>
-							<a class="main__compare__card main__compare__card--custom" href="#main__works__section" data-works-filter="pr" aria-label="PR &amp; MEDIA 레퍼런스 보기">
-								<img class="main__compare__card-art main__compare__card-art--custom" src="./asset/img/compare_pr.png" alt="" aria-hidden="true">
-								<h3>PR &amp; MEDIA</h3>
-								<p class="main__compare__card-desc">브랜드를 알립니다.<br>기사와 방송으로 첫 만남을</p>
-								<ul class="main__compare__tags main__compare__tags--custom">
-									<li>보도자료 작성</li>
-									<li>기사 송출</li>
-									<li>방송 노출</li>
-									<li>인터뷰</li>
-								</ul>
-								<span class="main__compare__hover">
-									<span class="main__compare__hover-flair"></span>
-									<span class="main__compare__hover-text">레퍼런스 보기</span>
-									<img class="main__compare__hover-arrow" src="./asset/img/arrow_dark.svg" alt="">
-								</span>
-							</a>
-							<a class="main__compare__card main__compare__card--template" href="#main__works__section" data-works-filter="awards" aria-label="BRAND AWARDS 레퍼런스 보기">
-								<img class="main__compare__card-art main__compare__card-art--template" src="./asset/img/compare_awards.png" alt="" aria-hidden="true">
-								<h3>BRAND AWARDS</h3>
-								<p class="main__compare__card-desc">브랜드를 증명합니다.<br>선택받을 근거를 만듭니다</p>
-								<ul class="main__compare__tags main__compare__tags--template">
-									<li>브랜드 어워즈</li>
-									<li>인증</li>
-									<li>수상 배지</li>
-									<li>수상 홍보물</li>
-								</ul>
-								<span class="main__compare__hover main__compare__hover--template">
-									<span class="main__compare__hover-flair"></span>
-									<span class="main__compare__hover-text">레퍼런스 보기</span>
-									<img class="main__compare__hover-arrow" src="./asset/img/arrow_blue.svg" alt="">
-								</span>
-							</a>
-						</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__works__section" id="main__works__section" data-header="black" data-limit="3">
-				<div class="inner__cen1280">
-					<h2 class="section__title main__works__title">브랜딩고가<br class="mo-only-br"> 만든 결과물</h2>
-					<ul class="main__works__filter" role="tablist" aria-label="레퍼런스 분류"></ul>
-				</div>
-				<div class="inner__cen1280 main__works__list" id="main__works__list"></div>
-				<div class="inner__cen1280 main__works__more">
-					<a class="main__works__more-btn" href="works.html" data-cursor-fill="#fff" data-cursor-text="#2b5fff" data-cursor-ring="#2b5fff">레퍼런스 전체 보기</a>
-				</div>
-			</section>
-			<section class="main__contents__wr main__persona__section" id="main__persona__section" data-header="black">
-				<div class="inner__cen1840 main__persona__inner">
-					<div class="main__persona__copy">
-						<h2>
-							<em>이런 상황이라면?</em>
-							<span>브랜딩고가</span>
-							<span>잘 맞습니다.</span>
-						</h2>
-						<p>나와 비슷한 상황의 카드를 넘겨보세요.</p>
-					</div>
-
-					<div class="main__persona__stage">
-						<div class="main__persona__deck" aria-label="페르소나 카드">
-							<article class="main__persona__card main__persona__card--01">
-								<header class="main__persona__card-head">
-									<img class="main__persona__quote" src="./asset/img/quote.svg" alt="">
-									<h3>이제 막 창업한<br>대표님</h3>
-								</header>
-								<div class="main__persona__card-visual">
-									<img class="main__persona__character" src="./asset/img/persona_01.png" alt="">
-									<div class="main__persona__bubble">
-										<img src="./asset/img/bubble.svg" alt="">
-										<p>이름도 로고도 없이<br>시작해야 해요!</p>
-									</div>
-								</div>
-							</article>
-
-							<article class="main__persona__card main__persona__card--02">
-								<header class="main__persona__card-head">
-									<img class="main__persona__quote" src="./asset/img/quote.svg" alt="">
-									<h3>리브랜딩이<br>필요한 회사</h3>
-								</header>
-								<div class="main__persona__card-visual">
-									<img class="main__persona__character" src="./asset/img/persona_02.png" alt="">
-									<div class="main__persona__bubble">
-										<img src="./asset/img/bubble.svg" alt="">
-										<p>오래된 로고와 홈페이지를<br>한 번에 바꾸고 싶어요.</p>
-									</div>
-								</div>
-							</article>
-
-							<article class="main__persona__card main__persona__card--03">
-								<header class="main__persona__card-head">
-									<img class="main__persona__quote" src="./asset/img/quote.svg" alt="">
-									<h3>신제품을<br>출시하는 팀</h3>
-								</header>
-								<div class="main__persona__card-visual">
-									<img class="main__persona__character" src="./asset/img/persona_03.png" alt="">
-									<div class="main__persona__bubble">
-										<img src="./asset/img/bubble.svg" alt="">
-										<p>상세페이지, 영상, 기사가<br>동시에 필요해요.</p>
-									</div>
-								</div>
-							</article>
-
-							<article class="main__persona__card main__persona__card--04">
-								<header class="main__persona__card-head">
-									<img class="main__persona__quote" src="./asset/img/quote.svg" alt="">
-									<h3>공신력이<br>필요한 기업</h3>
-								</header>
-								<div class="main__persona__card-visual">
-									<img class="main__persona__character" src="./asset/img/persona_04.png" alt="">
-									<div class="main__persona__bubble">
-										<img src="./asset/img/bubble.svg" alt="">
-										<p>투자·입찰·입점에서<br>믿을 근거가 필요해요.</p>
-									</div>
-								</div>
-							</article>
-
-							<article class="main__persona__card main__persona__card--05">
-								<header class="main__persona__card-head">
-									<img class="main__persona__quote" src="./asset/img/quote.svg" alt="">
-									<h3>마케팅팀이 없는<br>소규모 브랜드</h3>
-								</header>
-								<div class="main__persona__card-visual">
-									<img class="main__persona__character" src="./asset/img/persona_05.png" alt="">
-									<div class="main__persona__bubble">
-										<img src="./asset/img/bubble.svg" alt="">
-										<p>한 곳에 맡기고<br>본업에 집중하고 싶어요.</p>
-									</div>
-								</div>
-							</article>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__process__section" id="main__process__section" data-header="black">
-				<div class="inner__cen1280">
-					<h2 class="section__title main__process__title">말하고, 맡기면,<br class="mo-only-br"> 알려집니다.</h2>
-				</div>
-
-				<div class="inner__cen1280 main__process__list">
-					<article class="main__process__card main__process__card--01">
-						<div class="main__process__art" aria-hidden="true">
-							<div class="main__process__img" data-magnet-edge="right">
-								<img src="./asset/img/step_01.png" alt="">
-							</div>
-						</div>
-						<p class="main__process__step">STEP 01</p>
-						<h3 class="main__process__card-title">브랜드 상담</h3>
-						<p class="main__process__card-desc">목표와 예산, 일정을 듣고<br> 필요한 영역을 정합니다.</p>
-					</article>
-
-					<article class="main__process__card main__process__card--02">
-						<div class="main__process__art" aria-hidden="true">
-							<div class="main__process__img">
-								<img src="./asset/img/step_02.png" alt="">
-							</div>
-						</div>
-						<p class="main__process__step">STEP 02</p>
-						<h3 class="main__process__card-title">제작</h3>
-						<p class="main__process__card-desc">아이덴티티와 이미지·영상·웹을<br> 하나의 톤으로 만듭니다.</p>
-					</article>
-
-					<article class="main__process__card main__process__card--03">
-						<div class="main__process__art" aria-hidden="true">
-							<div class="main__process__img">
-								<img src="./asset/img/step_03.png" alt="">
-							</div>
-						</div>
-						<p class="main__process__step">STEP 03</p>
-						<h3 class="main__process__card-title">홍보·증명</h3>
-						<p class="main__process__card-desc">기사와 방송, 어워즈로<br> 브랜드를 알립니다.</p>
-					</article>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__offer__section" id="main__offer__section">
-				<div class="inner__cen1280 main__offer__inner">
-					<div class="main__offer__copy">
-						<h2 class="section__title main__offer__title">브랜딩부터 홍보까지<br>한 번에 시작하는 패키지</h2>
-						<p class="section__desc main__offer__desc">
-							목표와 자료만 보내주세요.<br>
-							브랜드 설계부터 콘텐츠 제작, 언론 노출까지<br>
-							<strong>필요한 과정을 브랜딩고가 한 번에 진행합니다.</strong>
-						</p>
-						<a class="main__offer__btn" href="#main__final__section">패키지 문의하기</a>
-					</div>
-
-					<div class="main__offer__card">
-						<div class="main__offer__rocket" aria-hidden="true">
-							<img src="./asset/img/offer_visual.png" alt="">
-						</div>
-
-						<h3 class="main__offer__card-title">브랜딩고<br>런칭 패키지<br>오픈 특별가</h3>
-
-						<p class="main__offer__price">
-							<span class="main__offer__highlight" aria-hidden="true"></span>
-							<span class="main__offer__price-num" data-roll-from="999" data-roll-to="000">000만원</span>
-						</p>
-						<p class="main__offer__origin">정가 000만원</p>
-						<p class="main__offer__caption">가격 확정 전 자리표시 / VAT 별도</p>
-
-						<ul class="main__offer__tags">
-								<li>브랜드 진단</li>
-								<li>네이밍 · BI</li>
-								<li>브랜드 가이드</li>
-								<li>AI 제품 이미지</li>
-								<li>상세페이지</li>
-								<li>AI 광고 영상</li>
-								<li>랜딩 페이지</li>
-								<li>보도자료 송출</li>
-								<li>어워즈 신청 지원</li>
-								<li>성과 리포트</li>
-							</ul>
-					</div>
-				</div>
-			</section> 
-
-			<section class="main__contents__wr main__faq__section" id="main__faq__section" data-header="black">
-				<h2 class="section__title main__faq__title">시작 전 <em>궁금한 질문들</em></h2>
-
-				<div class="inner__cen1280 main__faq__list">
-					<div class="main__faq__item">
-						<button type="button" class="main__faq__question" id="main__faq__q1" aria-expanded="false" aria-controls="main__faq__a1">
-							<span class="main__faq__question-text">한 가지 영역만 맡길 수도 있나요?</span>
-							<span class="main__faq__icon" aria-hidden="true">
-								<img class="main__faq__icon--plus" src="./asset/img/faq_plus.svg" alt="" width="32" height="32">
-								<img class="main__faq__icon--minus" src="./asset/img/faq_minus.svg" alt="" width="32" height="32">
-							</span>
-						</button>
-						<div class="main__faq__answer" id="main__faq__a1" role="region" aria-labelledby="main__faq__q1" hidden>
-							<p>네. 아이덴티티, 크리에이티브, PR, 어워즈 중 필요한 영역만 골라 맡기실 수 있습니다.</p>
-						</div>
-					</div>
-
-					<div class="main__faq__item">
-						<button type="button" class="main__faq__question" id="main__faq__q2" aria-expanded="false" aria-controls="main__faq__a2">
-							<span class="main__faq__question-text">AI로 만든 결과물, 품질은 괜찮나요?</span>
-							<span class="main__faq__icon" aria-hidden="true">
-								<img class="main__faq__icon--plus" src="./asset/img/faq_plus.svg" alt="" width="32" height="32">
-								<img class="main__faq__icon--minus" src="./asset/img/faq_minus.svg" alt="" width="32" height="32">
-							</span>
-						</button>
-						<div class="main__faq__answer" id="main__faq__a2" role="region" aria-labelledby="main__faq__q2" hidden>
-							<p>AI는 제작 속도를 높이는 도구입니다. 최종 결과물은 디자이너가 직접 다듬고 검수합니다.</p>
-						</div>
-					</div>
-
-					<div class="main__faq__item">
-						<button type="button" class="main__faq__question" id="main__faq__q3" aria-expanded="false" aria-controls="main__faq__a3">
-							<span class="main__faq__question-text">기사는 어떤 매체에 나가나요?</span>
-							<span class="main__faq__icon" aria-hidden="true">
-								<img class="main__faq__icon--plus" src="./asset/img/faq_plus.svg" alt="" width="32" height="32">
-								<img class="main__faq__icon--minus" src="./asset/img/faq_minus.svg" alt="" width="32" height="32">
-							</span>
-						</button>
-						<div class="main__faq__answer" id="main__faq__a3" role="region" aria-labelledby="main__faq__q3" hidden>
-							<p>브랜드와 목적에 맞는 매체를 상담 후 안내해 드립니다.</p>
-						</div>
-					</div>
-
-					<div class="main__faq__item">
-						<button type="button" class="main__faq__question" id="main__faq__q4" aria-expanded="false" aria-controls="main__faq__a4">
-							<span class="main__faq__question-text">브랜드 어워즈는 어떻게 진행되나요?</span>
-							<span class="main__faq__icon" aria-hidden="true">
-								<img class="main__faq__icon--plus" src="./asset/img/faq_plus.svg" alt="" width="32" height="32">
-								<img class="main__faq__icon--minus" src="./asset/img/faq_minus.svg" alt="" width="32" height="32">
-							</span>
-						</button>
-						<div class="main__faq__answer" id="main__faq__a4" role="region" aria-labelledby="main__faq__q4" hidden>
-							<p>브랜드에 맞는 어워즈를 추천하고, 신청부터 수상 후 홍보물 제작까지 함께 진행합니다.</p>
-						</div>
-					</div>
-
-					<div class="main__faq__item">
-						<button type="button" class="main__faq__question" id="main__faq__q5" aria-expanded="false" aria-controls="main__faq__a5">
-							<span class="main__faq__question-text">제작 기간은 얼마나 걸리나요?</span>
-							<span class="main__faq__icon" aria-hidden="true">
-								<img class="main__faq__icon--plus" src="./asset/img/faq_plus.svg" alt="" width="32" height="32">
-								<img class="main__faq__icon--minus" src="./asset/img/faq_minus.svg" alt="" width="32" height="32">
-							</span>
-						</button>
-						<div class="main__faq__answer" id="main__faq__a5" role="region" aria-labelledby="main__faq__q5" hidden>
-							<p>맡기시는 영역과 범위에 따라 다르며, 상담 후 일정표를 드립니다.</p>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section class="main__contents__wr main__final__section" id="main__final__section" data-header="black">
-				<div class="main__final__marquee" aria-label="DEFINE THE BRAND · SHOW THE BRAND · BRANDINGO SPREADS IT">
-					<div class="main__final__marquee-track" aria-hidden="true">
-						<p class="main__final__marquee-group">
-							<span class="main__final__marquee-word--blue">DEFINE THE BRAND</span> · <span class="main__final__marquee-word--gray">SHOW THE BRAND</span> · <span class="main__final__marquee-word--blue">BRANDINGO SPREADS IT</span> · <span class="main__final__marquee-word--gray">DEFINE THE BRAND</span> · <span class="main__final__marquee-word--blue">SHOW THE BRAND</span> · <span class="main__final__marquee-word--gray">BRANDINGO SPREADS IT</span> ·&nbsp;
-						</p>
-						<p class="main__final__marquee-group">
-							<span class="main__final__marquee-word--blue">DEFINE THE BRAND</span> · <span class="main__final__marquee-word--gray">SHOW THE BRAND</span> · <span class="main__final__marquee-word--blue">BRANDINGO SPREADS IT</span> · <span class="main__final__marquee-word--gray">DEFINE THE BRAND</span> · <span class="main__final__marquee-word--blue">SHOW THE BRAND</span> · <span class="main__final__marquee-word--gray">BRANDINGO SPREADS IT</span> ·&nbsp;
-						</p>
-					</div>
-				</div>
-
-				<div class="inner__cen1280 main__final__inner">
-					<div class="main__final__copy">
-						<h2 class="section__title main__final__title">
-							<span class="main__final__title-line"><em>브랜딩고</em>와 함께</span>
-							<span class="main__final__title-line">브랜딩부터 마케팅까지</span>
-							<span class="main__final__title-line">지금 시작해보세요</span>
-						</h2>
-						<a class="main__final__btn" data-cursor-fill="#fff" data-cursor-text="#2b5fff" data-cursor-ring="#2b5fff" href="#">프로젝트 문의하기</a>
-					</div>
-
-					<div class="main__final__visual" aria-hidden="true">
-						<div class="main__final__magnet">
-							<div class="main__final__astronaut">
-								<div class="main__final__float">
-									<svg class="main__final__trail" viewBox="0 0 1197 788" focusable="false">
-										<defs>
-											<linearGradient id="main__final__trail-grad" gradientUnits="userSpaceOnUse" x1="780" y1="390" x2="280" y2="720">
-												<stop offset="0" stop-color="#2b5fff" stop-opacity="0.95"/>
-												<stop offset="0.45" stop-color="#2f66ff" stop-opacity="0.75"/>
-												<stop offset="0.8" stop-color="#3d74ff" stop-opacity="0.35"/>
-												<stop offset="1" stop-color="#4a7fff" stop-opacity="0"/>
-											</linearGradient>
-											<linearGradient id="main__final__trail-jet-grad" gradientUnits="userSpaceOnUse" x1="780" y1="390" x2="280" y2="720">
-												<stop offset="0" stop-color="#a8c8ff" stop-opacity="0.95"/>
-												<stop offset="0.6" stop-color="#7fa8ff" stop-opacity="0.6"/>
-												<stop offset="1" stop-color="#6f9bff" stop-opacity="0"/>
-											</linearGradient>
-											<filter id="main__final__trail-blur" x="-20%" y="-30%" width="140%" height="160%">
-												<feGaussianBlur stdDeviation="5"/>
-											</filter>
-											<filter id="main__final__trail-nozzle-blur" x="-50%" y="-50%" width="200%" height="200%">
-												<feGaussianBlur stdDeviation="12"/>
-											</filter>
-											<radialGradient id="main__final__trail-nozzle-grad">
-												<stop offset="0" stop-color="#dce8ff"/>
-												<stop offset="0.45" stop-color="#6f9bff" stop-opacity="0.8"/>
-												<stop offset="1" stop-color="#2b5fff" stop-opacity="0"/>
-											</radialGradient>
-										</defs>
-										<!-- data-curve: 3차 베지어 중심선(x0 y0 x1 y1 x2 y2 x3 y3), data-width: 최대 두께. JS가 끝으로 갈수록 뾰족한 리본과 분사 줄기(.main__final__trail-jet)를 그린다 -->
-										<g class="main__final__trail-wave">
-											<g class="main__final__trail-nozzle" filter="url(#main__final__trail-nozzle-blur)"></g>
-											<g filter="url(#main__final__trail-blur)">
-												<path class="main__final__trail-ribbon" data-curve="774 367 725 535 560 672 365 704" data-width="30"/>
-												<path class="main__final__trail-ribbon" data-curve="797 390 740 585 560 718 277 726" data-width="36"/>
-												<g class="main__final__trail-jet"></g>
-											</g>
-										</g>
-									</svg>
-									<img src="./asset/img/final_visual.png" alt="" width="1197" height="788">
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
-	</div>
-
-	<footer id="footer" class="footer">
-		<div class="inner__cen1840 footer__inner">
-			<div class="footer__brand">
-				<p class="footer__logo"><img src="./asset/img/logo.png" alt="brandingo" width="102" height="21"></p>
-				<p class="footer__desc">브랜딩고는 브랜딩부터 언론홍보·브랜드 어워즈까지 맡는 브랜드 파트너입니다.</p>
-			</div>
-			<div class="footer__info">
-				<a class="footer__mail" href="#">이메일 입력 예정</a>
-				<p class="footer__copy">© 2026 BRANDINGO. All rights reserved.</p>
-			</div>
-		</div>
-	</footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
-<script src="./js/works.js"></script>
-<script src="./js/brandingo.js"></script>
-<script src="./js/main.js"></script>
+<script src="works.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
